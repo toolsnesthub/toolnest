@@ -1,12 +1,12 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10131b">
-<meta name="description" content="ToolsNestHub offers free online calculators, PDF tools, image tools, QR codes, text utilities and AI tools.">
-<title>ToolsNestHub – Free Online Tools, AI Tools, Calculators & PDF Tools</title>
+<meta name="description" content="ToolsNestHub offers free online calculators, PDF tools, image tools, QR codes and text utilities.">
+<title>ToolsNestHub – Free Online Tools, Calculators & PDF Tools</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -148,11 +148,6 @@ label{font-size:12px;color:var(--muted);display:block;margin-top:12px}
 #qrCanvas{background:white;padding:12px;border-radius:12px;display:inline-block;margin-top:12px}
 #qrCanvas img{display:block}
 .hidden{display:none!important}
-.ai-label{
-  display:inline-block;padding:5px 9px;border-radius:20px;
-  color:#c6bcff;background:rgba(139,124,255,.15);
-  font-size:10px;font-weight:700;margin-bottom:10px;
-}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){
   .grid{grid-template-columns:1fr}
@@ -204,14 +199,13 @@ label{font-size:12px;color:var(--muted);display:block;margin-top:12px}
       <button class="filter" data-category="Text">Text tools</button>
       <button class="filter" data-category="Social">Social media</button>
       <button class="filter" data-category="Generators">Generators</button>
-      <button class="filter" data-category="AI">AI tools</button>
     </div>
     <div class="grid" id="toolGrid"></div>
   </section>
 
   <section class="about">
     <h2>About ToolsNestHub</h2>
-    <p>ToolsNestHub brings useful online calculators, PDF utilities, image tools, text tools, AI tools and generators together in one convenient place. Our goal is to make everyday digital tasks easier. Crafted with care by <strong>Xyriss</strong>.</p>
+    <p>ToolsNestHub brings useful online calculators, PDF utilities, image tools, text tools and generators together in one convenient place. Our goal is to make everyday digital tasks easier. Crafted with care by <strong>Xyriss</strong>.</p>
   </section>
 </main>
 
@@ -230,8 +224,6 @@ label{font-size:12px;color:var(--muted);display:block;margin-top:12px}
 </div>
 
 <script>
-const AI_ENDPOINT = "https://toolsnesthub-ai.adnanmak58.workers.dev/";
-
 const tools = [
   {id:"percent",name:"Percentage Calculator",icon:"％",category:"Calculators",desc:"Calculate percentages quickly."},
   {id:"age",name:"Age Calculator",icon:"🎂",category:"Calculators",desc:"Find your exact age in years, months and days."},
@@ -245,13 +237,7 @@ const tools = [
   {id:"mergepdf",name:"PDF Merger",icon:"📚",category:"PDF",desc:"Combine multiple PDF files into one."},
   {id:"jpgpdf",name:"JPG to PDF Converter",icon:"📄",category:"PDF",desc:"Convert JPG and PNG images into PDF."},
   {id:"pdftoword",name:"PDF to Word Converter",icon:"📝",category:"PDF",desc:"Extract PDF text into an editable Word document."},
-  {id:"imagecompress",name:"Image Compressor",icon:"🌄",category:"Images",desc:"Reduce image file size in your browser."},
-
-  {id:"ai-rewrite",name:"AI Text Rewriter",icon:"✨",category:"AI",desc:"Rewrite text in a clearer or more polished style."},
-  {id:"ai-caption",name:"AI Caption Generator",icon:"📱",category:"AI",desc:"Create engaging captions for social media."},
-  {id:"ai-email",name:"AI Email Writer",icon:"✉️",category:"AI",desc:"Draft professional or friendly emails."},
-  {id:"ai-story",name:"AI Story Generator",icon:"📖",category:"AI",desc:"Turn your ideas into creative stories."},
-  {id:"ai-image",name:"AI Image Prompt Generator",icon:"🎨",category:"AI",desc:"Create detailed prompts for AI image generators."}
+  {id:"imagecompress",name:"Image Compressor",icon:"🌄",category:"Images",desc:"Reduce image file size in your browser."}
 ];
 
 let currentCategory = "All";
@@ -310,119 +296,78 @@ function toolMarkup(id){
       <label>What is the percentage?</label><input class="field" id="p1" type="number" placeholder="Example: 20">
       <label>Of which number?</label><input class="field" id="p2" type="number" placeholder="Example: 500">
       <button class="action" onclick="calcPercent()">Calculate</button><div class="result" id="result">Your answer will appear here.</div>`;
+
     case "age": return `
       <label>Your date of birth</label><input class="field" id="birth" type="date">
       <button class="action" onclick="calcAge()">Calculate age</button><div class="result" id="result">Your age will appear here.</div>`;
+
     case "words": return `
       <label>Enter or paste your text</label><textarea class="field" id="wordText" rows="7" placeholder="Start typing..."></textarea>
       <div class="result" id="wordResult">Words: 0 · Characters: 0 · Sentences: 0</div>`;
+
     case "date": return `
       <label>Start date</label><input class="field" id="date1" type="date">
       <label>End date</label><input class="field" id="date2" type="date">
       <button class="action" onclick="calcDates()">Calculate difference</button><div class="result" id="result">The difference will appear here.</div>`;
+
     case "units": return `
       <label>Conversion type</label><select class="field" id="unitType"><option value="km">Kilometres to miles</option><option value="miles">Miles to kilometres</option><option value="kg">Kilograms to pounds</option><option value="lb">Pounds to kilograms</option><option value="c">Celsius to Fahrenheit</option><option value="f">Fahrenheit to Celsius</option></select>
       <label>Value</label><input class="field" id="unitValue" type="number" placeholder="Enter a value">
       <button class="action" onclick="convertUnit()">Convert</button><div class="result" id="result">Your conversion will appear here.</div>`;
+
     case "qr": return `
       <label>Enter text or a website URL</label><input class="field" id="qrText" placeholder="https://example.com">
       <button class="action" onclick="generateQR()">Generate QR code</button>
       <button class="action secondary" onclick="downloadQR()">Download PNG</button>
       <div class="result"><div id="qrCanvas"></div></div><p class="hint">Scan the black-and-white square with your phone camera.</p>`;
+
     case "social": return `
       <label>Paste a social media link</label><input class="field" id="socialUrl" placeholder="https://www.instagram.com/...">
       <button class="action" onclick="checkSocial()">Check link</button>
       <div class="result" id="result">Supported platforms: Instagram, Facebook, TikTok, Pinterest and YouTube.</div>
       <p class="hint">This tool identifies links. It does not download videos. Only download content you own or have permission to use.</p>`;
+
     case "imagepdf":
     case "jpgpdf": return `
       <label>Select one or more images</label><input class="field file" id="imageFiles" type="file" accept="image/*" multiple>
       <button class="action" onclick="imagesToPDF()">Create PDF</button>
       <div class="result" id="result">Your images will be combined into a PDF.</div>
       <p class="hint">Choose JPG, PNG or other browser-supported image formats.</p>`;
+
     case "mergepdf": return `
       <label>Select two or more PDF files</label><input class="field file" id="pdfFiles" type="file" accept="application/pdf,.pdf" multiple>
       <button class="action" onclick="mergePDFs()">Merge PDFs</button>
       <div class="result" id="result">Select PDFs in the order you want them merged.</div>`;
+
     case "compresspdf": return `
       <label>Select a PDF file</label><input class="field file" id="compressFile" type="file" accept="application/pdf,.pdf">
       <button class="action" onclick="compressPDF()">Optimize PDF</button>
       <div class="result" id="result">This performs basic PDF re-saving. It may not reduce every file's size.</div>`;
+
     case "pdftoword": return `
       <label>Select a PDF file</label><input class="field file" id="wordPDF" type="file" accept="application/pdf,.pdf">
       <button class="action" onclick="pdfToWord()">Convert text to Word</button>
       <div class="result" id="result">Extracts selectable text into a .docx file. Original page layout and images may not be preserved.</div>`;
+
     case "imagecompress": return `
       <label>Select an image</label><input class="field file" id="imageCompressFile" type="file" accept="image/*">
       <label>Image quality (lower means smaller)</label><input class="field" id="imageQuality" type="range" min="30" max="95" value="75">
       <button class="action" onclick="compressImage()">Compress image</button>
       <div class="result" id="result">Your compressed image will be downloaded as JPG.</div>`;
 
-    case "ai-rewrite": return aiMarkup(
-      "Enter the text you want rewritten",
-      "Paste your text here...",
-      "Rewrite the text while keeping its original meaning. Make it clear, natural and engaging. Do not add facts.",
-      "Rewrite text"
-    );
-    case "ai-caption": return aiMarkup(
-      "Describe your photo or post",
-      "Example: A beautiful sunset at the beach...",
-      "Create 5 engaging social media captions based on this description. Make them natural, catchy and suitable for the requested platform.",
-      "Generate captions",
-      true
-    );
-    case "ai-email": return aiMarkup(
-      "What should the email be about?",
-      "Example: Ask my teacher for an extension...",
-      "Write a well-structured email based on these details. Include a suitable subject line and greeting. Use a polite, natural tone.",
-      "Write email",
-      true
-    );
-    case "ai-story": return aiMarkup(
-      "Describe your story idea",
-      "Example: A young explorer discovers a hidden world...",
-      "Write an original, engaging short story based on this idea. Give it a suitable title, a beginning, middle and satisfying ending.",
-      "Generate story",
-      true
-    );
-    case "ai-image": return aiMarkup(
-      "What image do you want to create?",
-      "Example: A futuristic city floating above the clouds...",
-      "Create a detailed, high-quality AI image-generation prompt based on this idea. Include subject, environment, composition, lighting, colours, mood, camera perspective and visual style. Return the final prompt clearly. Do not claim to generate an image.",
-      "Create image prompt",
-      true
-    );
     default:return `<p>Tool not found.</p>`;
   }
 }
 
-function aiMarkup(label,placeholder,instruction,buttonText,extra=false){
-  return `
-    <div class="ai-label">✦ POWERED BY AI</div>
-    <label>${label}</label>
-    <textarea class="field" id="aiInput" rows="6" maxlength="2000" placeholder="${placeholder}"></textarea>
-    ${extra ? `
-      <label>Optional style or tone</label>
-      <select class="field" id="aiStyle">
-        <option value="Natural and balanced">Natural and balanced</option>
-        <option value="Professional">Professional</option>
-        <option value="Friendly and casual">Friendly and casual</option>
-        <option value="Creative and expressive">Creative and expressive</option>
-        <option value="Short and simple">Short and simple</option>
-      </select>` : ""}
-    <button class="action" id="aiGenerateButton" onclick="generateAI('${instruction.replace(/'/g,"\\'")}','${buttonText}')">${buttonText}</button>
-    <button class="action secondary" onclick="copyAIResult()">Copy result</button>
-    <div class="result" id="aiResult">Your AI result will appear here.</div>
-    <p class="hint">Your text is sent to the ToolsNestHub AI service to generate a response. Avoid entering passwords or sensitive personal information.</p>`;
-}
-
 function showResult(message){$("result").textContent=message}
+
 function downloadBlob(blob,name){
   const url=URL.createObjectURL(blob);
   const a=document.createElement("a");
   a.href=url;a.download=name;a.click();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
+
 function readFile(file){
   return new Promise((resolve,reject)=>{
     const reader=new FileReader();
@@ -431,6 +376,7 @@ function readFile(file){
     reader.readAsArrayBuffer(file);
   });
 }
+
 function loadImage(file){
   return new Promise((resolve,reject)=>{
     const url=URL.createObjectURL(file);
@@ -441,83 +387,12 @@ function loadImage(file){
   });
 }
 
-/* AI TOOLS */
-async function generateAI(instruction,buttonText){
-  const input=$("aiInput");
-  const resultBox=$("aiResult");
-  const button=$("aiGenerateButton");
-  if(!input || !input.value.trim()){
-    if(resultBox)resultBox.textContent="Please enter some details first.";
-    return;
-  }
-
-  const userText=input.value.trim();
-  const style=$("aiStyle") ? $("aiStyle").value : "Natural and balanced";
-
-  const prompt =
-    instruction +
-    "\n\nPreferred style or tone: " + style +
-    "\n\nUser's request:\n" + userText;
-
-  button.disabled=true;
-  button.textContent="Generating...";
-  resultBox.textContent="Please wait. AI is preparing your result...";
-
-  try{
-    const response=await fetch(AI_ENDPOINT,{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({prompt})
-    });
-
-    const data=await response.json();
-
-    if(!response.ok){
-  const details = data.details || data.error || "Unknown AI error";
-  throw new Error(details);
-}
-
-    let answer="";
-    if(typeof data.result==="string"){
-      answer=data.result;
-    }else if(data.result && typeof data.result.response==="string"){
-      answer=data.result.response;
-    }else if(data.result && typeof data.result.output_text==="string"){
-      answer=data.result.output_text;
-    }else{
-      answer=JSON.stringify(data.result,null,2);
-    }
-
-    resultBox.textContent=answer || "The AI returned an empty response. Please try again.";
-
-  }catch(error){
-    resultBox.textContent="Sorry, something went wrong: "+error.message+
-      "\n\nPlease try again later. If this continues, the AI service may need configuration.";
-  }finally{
-    button.disabled=false;
-    button.textContent=buttonText;
-  }
-}
-
-async function copyAIResult(){
-  const result=$("aiResult");
-  if(!result || !result.textContent.trim()){
-    alert("There is no result to copy yet.");
-    return;
-  }
-  try{
-    await navigator.clipboard.writeText(result.textContent);
-    alert("Result copied!");
-  }catch(error){
-    alert("Copy was blocked by your browser. Please select and copy the text manually.");
-  }
-}
-
 function calcPercent(){
   const a=Number($("p1").value),b=Number($("p2").value);
   if($("p1").value===""||$("p2").value==="")return showResult("Please enter both numbers.");
   showResult(`${a}% of ${b} = ${(a/100*b).toLocaleString(undefined,{maximumFractionDigits:6})}`);
 }
+
 function calcAge(){
   const value=$("birth").value;
   if(!value)return showResult("Please select your date of birth.");
@@ -530,6 +405,7 @@ function calcAge(){
   if(months<0){years--;months+=12}
   showResult(`You are ${years} years, ${months} months and ${days} days old.`);
 }
+
 $("toolBody").addEventListener("input",e=>{
   if(e.target.id==="wordText"){
     const text=e.target.value;
@@ -539,6 +415,7 @@ $("toolBody").addEventListener("input",e=>{
     $("wordResult").textContent=`Words: ${words} · Characters: ${chars} · Sentences: ${sentences}`;
   }
 });
+
 function calcDates(){
   if(!$("date1").value||!$("date2").value)return showResult("Please select both dates.");
   const a=new Date($("date1").value+"T00:00:00");
@@ -546,17 +423,19 @@ function calcDates(){
   const days=Math.round(Math.abs(b-a)/86400000);
   showResult(`Difference: ${days.toLocaleString()} days.`);
 }
+
 function convertUnit(){
   const value=Number($("unitValue").value),type=$("unitType").value;
   if($("unitValue").value==="")return showResult("Please enter a value.");
   const conversions={
-    km:[value*.621371,"miles"],miles:[value/ .621371,"kilometres"],
+    km:[value*.621371,"miles"],miles:[value/.621371,"kilometres"],
     kg:[value*2.20462,"pounds"],lb:[value/2.20462,"kilograms"],
     c:[value*9/5+32,"°F"],f:[(value-32)*5/9,"°C"]
   };
   const [answer,label]=conversions[type];
   showResult(`${value} = ${answer.toLocaleString(undefined,{maximumFractionDigits:5})} ${label}`);
 }
+
 function generateQR(){
   const text=$("qrText").value.trim();
   if(!text)return showResult("Please enter text or a URL.");
@@ -564,6 +443,7 @@ function generateQR(){
   $("qrCanvas").innerHTML="";
   new QRCode($("qrCanvas"),{text,width:220,height:220,colorDark:"#000000",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});
 }
+
 function downloadQR(){
   const holder=$("qrCanvas");
   const img=holder.querySelector("img");
@@ -572,8 +452,12 @@ function downloadQR(){
   if(canvas)url=canvas.toDataURL("image/png");
   else if(img)url=img.src;
   if(!url)return alert("Generate a QR code first.");
-  const a=document.createElement("a");a.href=url;a.download="ToolsNestHub-QR.png";a.click();
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="ToolsNestHub-QR.png";
+  a.click();
 }
+
 function checkSocial(){
   const raw=$("socialUrl").value.trim();
   try{
@@ -585,7 +469,9 @@ function checkSocial(){
     };
     const match=Object.entries(platforms).find(([domain])=>host===domain||host.endsWith("."+domain));
     showResult(match?`Platform detected: ${match[1]}`:"This does not look like a supported social media link.");
-  }catch(e){showResult("Please enter a valid link beginning with https://")}
+  }catch(e){
+    showResult("Please enter a valid link beginning with https://");
+  }
 }
 
 async function imagesToPDF(){
@@ -598,7 +484,8 @@ async function imagesToPDF(){
     for(let i=0;i<files.length;i++){
       const img=await loadImage(files[i]);
       const canvas=document.createElement("canvas");
-      canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+      canvas.width=img.naturalWidth;
+      canvas.height=img.naturalHeight;
       canvas.getContext("2d").drawImage(img,0,0);
       const data=canvas.toDataURL("image/jpeg",.92);
       if(i>0)pdf.addPage();
@@ -609,7 +496,9 @@ async function imagesToPDF(){
     }
     pdf.save("ToolsNestHub-Images.pdf");
     showResult("Your PDF has been created and downloaded.");
-  }catch(e){showResult("Could not create PDF: "+e.message)}
+  }catch(e){
+    showResult("Could not create PDF: "+e.message);
+  }
 }
 
 async function mergePDFs(){
@@ -626,7 +515,9 @@ async function mergePDFs(){
     const bytes=await merged.save();
     downloadBlob(new Blob([bytes],{type:"application/pdf"}),"ToolsNestHub-Merged.pdf");
     showResult("Your merged PDF has been downloaded.");
-  }catch(e){showResult("Could not merge PDFs. Check that the files are valid and not password-protected.")}
+  }catch(e){
+    showResult("Could not merge PDFs. Check that the files are valid and not password-protected.");
+  }
 }
 
 async function compressPDF(){
@@ -639,7 +530,9 @@ async function compressPDF(){
     downloadBlob(new Blob([bytes],{type:"application/pdf"}),"ToolsNestHub-Optimized.pdf");
     const before=(file.size/1024).toFixed(1),after=(bytes.length/1024).toFixed(1);
     showResult(`Original: ${before} KB. New file: ${after} KB. Basic optimization completed; some PDFs may not become smaller.`);
-  }catch(e){showResult("Could not process this PDF. It may be damaged or password-protected.")}
+  }catch(e){
+    showResult("Could not process this PDF. It may be damaged or password-protected.");
+  }
 }
 
 async function pdfToWord(){
@@ -662,7 +555,9 @@ async function pdfToWord(){
     const blob=await docx.Packer.toBlob(doc);
     downloadBlob(blob,"ToolsNestHub-Converted.docx");
     showResult("Your editable Word document has been downloaded. Text is extracted; original formatting may differ.");
-  }catch(e){showResult("Could not convert this PDF. It may be scanned, damaged or password-protected.")}
+  }catch(e){
+    showResult("Could not convert this PDF. It may be scanned, damaged or password-protected.");
+  }
 }
 
 async function compressImage(){
@@ -671,7 +566,8 @@ async function compressImage(){
   try{
     const img=await loadImage(file);
     const canvas=document.createElement("canvas");
-    canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+    canvas.width=img.naturalWidth;
+    canvas.height=img.naturalHeight;
     canvas.getContext("2d").drawImage(img,0,0);
     const quality=Number($("imageQuality").value)/100;
     canvas.toBlob(blob=>{
@@ -679,11 +575,12 @@ async function compressImage(){
       downloadBlob(blob,"ToolsNestHub-Compressed.jpg");
       showResult(`Original size: ${(file.size/1024).toFixed(1)} KB. Compressed size: ${(blob.size/1024).toFixed(1)} KB.`);
     },"image/jpeg",quality);
-  }catch(e){showResult("Could not compress this image.")}
+  }catch(e){
+    showResult("Could not compress this image.");
+  }
 }
 
 renderTools();
 </script>
 </body>
 </html>
-```
