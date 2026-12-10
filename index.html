@@ -4,11 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090b16">
-<meta name="description" content="ToolsNestHub - Free online calculators, QR tools, text utilities and more.">
-<title>ToolsNestHub - All Your Tools in One Place</title>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<meta name="theme-color" content="#10131b">
+<meta name="description" content="ToolsNestHub offers free online calculators, PDF tools, image tools, QR codes and text utilities.">
+<title>ToolsNestHub – Free Online Tools, Calculators & PDF Tools</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,1036 +14,534 @@
 
 <style>
 :root {
-  --bg: #090b16;
-  --surface: #111426;
-  --surface2: #171b30;
-  --border: rgba(255,255,255,.09);
-  --text: #f4f5ff;
-  --muted: #969bb5;
-  --purple: #9167ff;
-  --blue: #538bff;
-  --gradient: linear-gradient(110deg,#9167ff,#538bff);
+  --bg:#10131b;
+  --panel:#191e2b;
+  --panel2:#202638;
+  --text:#f5f7ff;
+  --muted:#9ba5ba;
+  --accent:#8b7cff;
+  --accent2:#5e8bff;
+  --border:rgba(255,255,255,.09);
+  --radius:18px;
 }
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,Arial,sans-serif;
+  background:radial-gradient(ellipse at top,#202448 0%,#10131b 48%);
+  color:var(--text);
+  min-height:100vh;
 }
-
-html {
-  scroll-behavior: smooth;
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+header{
+  position:sticky;top:0;z-index:10;
+  background:rgba(16,19,27,.88);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
 }
-
-body {
-  font-family: Inter, Arial, sans-serif;
-  background:
-    radial-gradient(ellipse at 15% 0%,rgba(110,70,220,.16),transparent 38%),
-    radial-gradient(ellipse at 90% 30%,rgba(40,100,220,.10),transparent 35%),
-    var(--bg);
-  color: var(--text);
-  min-height: 100vh;
+.nav{
+  max-width:1150px;margin:auto;padding:17px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:15px;
 }
-
-button,input,textarea,select {
-  font: inherit;
+.logo{font-size:21px;font-weight:800;letter-spacing:-.7px}
+.logo span{color:var(--accent)}
+.creator{font-size:11px;color:var(--muted);margin-top:4px}
+.nav a{font-size:13px;color:var(--muted)}
+.container{max-width:1150px;margin:auto;padding:35px 22px 65px}
+.hero{text-align:center;padding:55px 12px 38px}
+.eyebrow{
+  display:inline-block;padding:8px 13px;border-radius:30px;
+  background:rgba(139,124,255,.12);color:#bcb2ff;
+  font-size:12px;font-weight:700;margin-bottom:18px;
 }
-
-button {
-  cursor: pointer;
+h1{font-size:clamp(34px,6vw,57px);line-height:1.08;letter-spacing:-2px;margin:0}
+.gradient{
+  background:linear-gradient(90deg,#a99cff,#6da7ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-
-a {
-  color: inherit;
-  text-decoration: none;
+.hero p{color:var(--muted);max-width:590px;margin:18px auto 25px;line-height:1.7;font-size:14px}
+.search{
+  width:min(100%,570px);padding:15px 18px;
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:14px;color:white;outline:none;
 }
-
-.navbar {
-  width: 100%;
-  padding: 20px 6%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--border);
-  background: rgba(9,11,22,.8);
-  backdrop-filter: blur(18px);
-  position: sticky;
-  top: 0;
-  z-index: 20;
+.search:focus,.field:focus{border-color:var(--accent)}
+.section-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;margin:28px 0 17px;flex-wrap:wrap;
 }
-
-.logo {
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: -1px;
+.section-head h2{font-size:20px;margin:0}
+.section-head p{color:var(--muted);font-size:12px;margin:5px 0 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filter{
+  border:1px solid var(--border);background:var(--panel);
+  color:var(--muted);padding:9px 13px;border-radius:30px;font-size:12px;
 }
-
-.logo span {
-  background: var(--gradient);
-  -webkit-background-clip: text;
-  color: transparent;
+.filter.active{background:rgba(139,124,255,.2);color:white;border-color:var(--accent)}
+.grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;
 }
-
-.nav-links {
-  display: flex;
-  gap: 28px;
-  color: var(--muted);
-  font-size: 13px;
+.tool-card{
+  border:1px solid var(--border);background:linear-gradient(145deg,rgba(32,38,56,.95),rgba(24,29,42,.95));
+  border-radius:var(--radius);padding:20px;text-align:left;color:var(--text);
+  transition:.2s;min-height:155px;
 }
-
-.nav-links a:hover {
-  color: white;
+.tool-card:hover{transform:translateY(-4px);border-color:rgba(139,124,255,.6);box-shadow:0 12px 35px #0003}
+.tool-icon{
+  width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+  background:rgba(139,124,255,.15);font-size:21px;margin-bottom:15px;
 }
-
-.hero {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 95px 20px 65px;
-  text-align: center;
+.tool-card h3{font-size:15px;margin:0 0 8px}
+.tool-card p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
+.tool-card small{display:block;margin-top:13px;color:#a99cff;font-size:11px}
+.empty{color:var(--muted);text-align:center;padding:35px;grid-column:1/-1}
+.about{
+  margin-top:48px;padding:26px;border:1px solid var(--border);
+  border-radius:var(--radius);background:rgba(25,30,43,.8);
 }
-
-.pill {
-  display: inline-block;
-  padding: 9px 15px;
-  border: 1px solid rgba(145,103,255,.35);
-  border-radius: 50px;
-  color: #c6b5ff;
-  background: rgba(145,103,255,.10);
-  font-size: 12px;
-  margin-bottom: 25px;
+.about h2{margin:0 0 10px;font-size:19px}
+.about p{color:var(--muted);font-size:13px;line-height:1.8;margin:0}
+footer{
+  border-top:1px solid var(--border);padding:25px 20px;
+  text-align:center;color:var(--muted);font-size:12px;
 }
-
-.hero h1 {
-  font-size: clamp(38px,7vw,67px);
-  font-weight: 800;
-  letter-spacing: -3px;
-  line-height: 1.12;
+footer strong{color:#b9adff}
+.modal{
+  display:none;position:fixed;inset:0;z-index:30;
+  background:rgba(0,0,0,.75);padding:18px;
+  align-items:center;justify-content:center;
 }
-
-.hero h1 span {
-  background: var(--gradient);
-  -webkit-background-clip: text;
-  color: transparent;
+.modal.show{display:flex}
+.modal-box{
+  width:min(100%,570px);max-height:90vh;overflow:auto;
+  background:#191e2b;border:1px solid var(--border);
+  border-radius:22px;padding:23px;box-shadow:0 25px 90px #0009;
 }
-
-.hero p {
-  max-width: 600px;
-  margin: 20px auto 30px;
-  color: var(--muted);
-  line-height: 1.8;
-  font-size: 15px;
+.modal-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.modal-top h2{font-size:19px;margin:0}
+.close{
+  background:var(--panel2);border:0;color:white;width:35px;height:35px;
+  border-radius:10px;font-size:19px;
 }
-
-.search-wrap {
-  max-width: 570px;
-  margin: auto;
-  position: relative;
+.field{
+  display:block;width:100%;padding:13px 14px;margin:9px 0 14px;
+  border:1px solid var(--border);border-radius:11px;
+  background:#111622;color:white;outline:none;
 }
-
-.search-wrap span {
-  position: absolute;
-  left: 19px;
-  top: 15px;
-  font-size: 19px;
+label{font-size:12px;color:var(--muted);display:block;margin-top:12px}
+.action{
+  border:0;border-radius:11px;padding:12px 17px;
+  background:linear-gradient(100deg,#8b7cff,#5e8bff);
+  color:white;font-weight:700;font-size:13px;margin:5px 5px 5px 0;
 }
-
-.search {
-  width: 100%;
-  padding: 17px 20px 17px 52px;
-  background: rgba(255,255,255,.055);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  color: white;
-  outline: none;
-  transition: .2s;
+.action.secondary{background:#30394f}
+.result{
+  background:#111622;border:1px solid var(--border);border-radius:12px;
+  padding:14px;margin-top:14px;font-size:13px;line-height:1.7;
+  color:#dce2f3;overflow-wrap:anywhere;
 }
-
-.search:focus {
-  border-color: var(--purple);
-  box-shadow: 0 0 25px rgba(145,103,255,.13);
-}
-
-.container {
-  max-width: 1120px;
-  width: 90%;
-  margin: auto;
-}
-
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 22px;
-}
-
-.section-heading h2 {
-  font-size: 23px;
-  letter-spacing: -.6px;
-}
-
-.section-heading p {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 7px;
-}
-
-.tool-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(235px,1fr));
-  gap: 18px;
-}
-
-.tool-card {
-  background: linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025));
-  border: 1px solid var(--border);
-  border-radius: 17px;
-  padding: 23px;
-  cursor: pointer;
-  transition: transform .25s,border-color .25s,background .25s;
-  min-height: 175px;
-  position: relative;
-  overflow: hidden;
-}
-
-.tool-card:after {
-  content: "";
-  position: absolute;
-  width: 120px;
-  height: 120px;
-  right: -65px;
-  bottom: -70px;
-  background: var(--purple);
-  filter: blur(65px);
-  opacity: .12;
-  pointer-events: none;
-}
-
-.tool-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(145,103,255,.55);
-  background: rgba(145,103,255,.08);
-}
-
-.tool-icon {
-  width: 47px;
-  height: 47px;
-  border-radius: 13px;
-  background: linear-gradient(140deg,rgba(145,103,255,.24),rgba(83,139,255,.15));
-  border: 1px solid rgba(145,103,255,.2);
-  display: grid;
-  place-items: center;
-  font-size: 23px;
-  margin-bottom: 18px;
-}
-
-.tool-card h3 {
-  font-size: 15px;
-  margin-bottom: 9px;
-}
-
-.tool-card p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.tool-card .arrow {
-  position: absolute;
-  right: 20px;
-  top: 24px;
-  color: #858ba9;
-}
-
-.empty {
-  display: none;
-  color: var(--muted);
-  text-align: center;
-  padding: 35px;
-}
-
-.feature {
-  margin: 65px 0;
-  padding: 32px;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  background: linear-gradient(110deg,rgba(145,103,255,.12),rgba(83,139,255,.06));
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.feature h2 {
-  font-size: 21px;
-  margin-bottom: 10px;
-}
-
-.feature p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-.feature button {
-  white-space: nowrap;
-}
-
-footer {
-  border-top: 1px solid var(--border);
-  padding: 30px 15px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 75px;
-}
-
-footer strong {
-  color: white;
-}
-
-.primary {
-  border: 0;
-  border-radius: 10px;
-  padding: 13px 19px;
-  color: white;
-  font-weight: 600;
-  font-size: 13px;
-  background: var(--gradient);
-  transition: .2s;
-}
-
-.primary:hover {
-  filter: brightness(1.15);
-  transform: translateY(-1px);
-}
-
-.modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.78);
-  backdrop-filter: blur(8px);
-  z-index: 50;
-  display: none;
-  padding: 18px;
-  overflow-y: auto;
-}
-
-.modal-content {
-  width: 100%;
-  max-width: 520px;
-  margin: 55px auto;
-  background: #121528;
-  border: 1px solid rgba(255,255,255,.12);
-  border-radius: 20px;
-  padding: 28px;
-  position: relative;
-  box-shadow: 0 25px 90px rgba(0,0,0,.5);
-}
-
-.modal-content h2 {
-  font-size: 21px;
-  margin-bottom: 22px;
-  padding-right: 30px;
-}
-
-.close {
-  position: absolute;
-  right: 19px;
-  top: 15px;
-  background: transparent;
-  border: 0;
-  color: var(--muted);
-  font-size: 27px;
-}
-
-.close:hover {
-  color: white;
-}
-
-label {
-  display: block;
-  color: #d6d9eb;
-  font-size: 12px;
-  margin: 16px 0 8px;
-}
-
-.field {
-  width: 100%;
-  border: 1px solid var(--border);
-  background: #0b0e1b;
-  color: white;
-  padding: 13px 14px;
-  border-radius: 10px;
-  outline: none;
-  font-size: 13px;
-}
-
-.field:focus {
-  border-color: var(--purple);
-}
-
-textarea.field {
-  resize: vertical;
-  min-height: 100px;
-}
-
-.result {
-  margin-top: 17px;
-  padding: 15px;
-  border: 1px solid var(--border);
-  background: rgba(255,255,255,.04);
-  border-radius: 11px;
-  font-size: 13px;
-  line-height: 1.8;
-  overflow-wrap: anywhere;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.full-button {
-  width: 100%;
-  margin-top: 17px;
-}
-
-#qrCanvas {
-  display: inline-block;
-  background: white;
-  padding: 12px;
-  border-radius: 10px;
-  margin-top: 15px;
-}
-
-#qrCanvas img,#qrCanvas canvas {
-  display: block;
-  max-width: 100%;
-}
-
-.notice {
-  color: #b9c0dc;
-  background: rgba(83,139,255,.08);
-  border: 1px solid rgba(83,139,255,.2);
-  border-radius: 10px;
-  padding: 13px;
-  font-size: 12px;
-  line-height: 1.7;
-  margin-top: 16px;
-}
-
-@media(max-width:650px) {
-  .navbar {
-    padding: 17px 5%;
-  }
-
-  .nav-links {
-    gap: 13px;
-    font-size: 11px;
-  }
-
-  .logo {
-    font-size: 19px;
-  }
-
-  .hero {
-    padding: 70px 18px 48px;
-  }
-
-  .hero h1 {
-    letter-spacing: -2px;
-  }
-
-  .tool-grid {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 11px;
-  }
-
-  .tool-card {
-    padding: 16px;
-    min-height: 165px;
-  }
-
-  .tool-card h3 {
-    font-size: 13px;
-  }
-
-  .tool-card p {
-    font-size: 11px;
-  }
-
-  .tool-icon {
-    width: 40px;
-    height: 40px;
-    font-size: 20px;
-  }
-
-  .feature {
-    padding: 23px;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .modal-content {
-    margin: 25px auto;
-    padding: 22px;
-  }
-}
-
-@media(max-width:360px) {
-  .tool-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .nav-links {
-    gap: 9px;
-  }
+.hint{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
+.file{font-size:12px}
+#qrCanvas{background:white;padding:12px;border-radius:12px;display:inline-block;margin-top:12px}
+#qrCanvas img{display:block}
+.hidden{display:none!important}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){
+  .grid{grid-template-columns:1fr}
+  .hero{padding-top:35px}
+  .container{padding-left:15px;padding-right:15px}
+  .tool-card{min-height:130px}
 }
 </style>
+
+<!-- Browser libraries for QR codes, PDFs and Word documents -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.umd.min.js"></script>
 </head>
 
 <body>
-
-<nav class="navbar">
-  <a href="#" class="logo">Tools<span>Nest</span>Hub</a>
-  <div class="nav-links">
-    <a href="#">Home</a>
-    <a href="#tools">Tools</a>
-    <a href="#about">About</a>
-  </div>
-</nav>
-
-<section class="hero">
-  <div class="pill">✦ YOUR EVERYDAY DIGITAL TOOLKIT</div>
-  <h1>Everything you need.<br><span>All in one place.</span></h1>
-  <p>
-    Discover simple, fast and free online tools to make your everyday
-    digital tasks easier. No complicated setup.
-  </p>
-
-  <div class="search-wrap">
-    <span>⌕</span>
-    <input
-      class="search"
-      id="searchInput"
-      type="search"
-      placeholder="Search for a tool..."
-      oninput="searchTools()"
-    >
-  </div>
-</section>
-
-<main class="container" id="tools">
-
-  <div class="section-heading">
+<header>
+  <div class="nav">
     <div>
-      <h2>Explore all tools</h2>
-      <p>Simple tools. Powerful results.</p>
+      <div class="logo">ToolsNest<span>Hub</span></div>
+      <div class="creator">Created by Xyriss</div>
     </div>
+    <a href="#tools">Explore tools ↓</a>
   </div>
+</header>
 
-  <div class="tool-grid" id="toolGrid">
-
-    <div class="tool-card" data-search="percentage calculator math" onclick="openTool('percentage')">
-      <div class="arrow">↗</div>
-      <div class="tool-icon">％</div>
-      <h3>Percentage Calculator</h3>
-      <p>Calculate percentages quickly and easily.</p>
-    </div>
-
-    <div class="tool-card" data-search="age birthday date calculator" onclick="openTool('age')">
-      <div class="arrow">↗</div>
-      <div class="tool-icon">🎂</div>
-      <h3>Age Calculator</h3>
-      <p>Find your exact age in years, months and days.</p>
-    </div>
-
-    <div class="tool-card" data-search="word character counter text" onclick="openTool('word')">
-      <div class="arrow">↗</div>
-      <div class="tool-icon">✎</div>
-      <h3>Word Counter</h3>
-      <p>Count words, characters and sentences.</p>
-    </div>
-
-    <div class="tool-card" data-search="date days difference calculator" onclick="openTool('date')">
-      <div class="arrow">↗</div>
-      <div class="tool-icon">▦</div>
-      <h3>Date Calculator</h3>
-      <p>Calculate the days between two dates.</p>
-    </div>
-
-    <div class="tool-card" data-search="unit converter length weight temperature" onclick="openTool('unit')">
-      <div class="arrow">↗</div>
-      <div class="tool-icon">⇄</div>
-      <h3>Unit Converter</h3>
-      <p>Convert length, weight and temperature.</p>
-    </div>
-
-    <div class="tool-card" data-search="qr code generator scanner url text" onclick="openTool('qr')">
-      <div class="arrow">↗</div>
-      <div class="tool-icon">▦</div>
-      <h3>QR Code Generator</h3>
-      <p>Create and download QR codes instantly.</p>
-    </div>
-
-    <div class="tool-card" data-search="social media video downloader instagram facebook tiktok youtube pinterest" onclick="openTool('downloader')">
-      <div class="arrow">↗</div>
-      <div class="tool-icon">▶</div>
-      <h3>Social Media Link Checker</h3>
-      <p>Identify Instagram, Facebook, TikTok, Pinterest and YouTube links.</p>
-    </div>
-
-  </div>
-
-  <div class="empty" id="emptyMessage">No tools found. Try another search.</div>
-
-  <section class="feature" id="about">
-    <div>
-      <h2>Tools that make life easier.</h2>
-      <p>ToolsNestHub brings useful everyday utilities together in one simple place.</p>
-    </div>
-    <button class="primary" onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">
-      Explore tools ↗
-    </button>
+<main class="container">
+  <section class="hero">
+    <div class="eyebrow">✦ YOUR EVERYDAY DIGITAL TOOLKIT</div>
+    <h1>Everything you need,<br><span class="gradient">all in one place.</span></h1>
+    <p>Free, simple and useful online tools for your everyday tasks. Fast, easy and designed to work right in your browser.</p>
+    <input class="search" id="search" type="search" placeholder="Search for a tool..." aria-label="Search tools">
   </section>
 
+  <section id="tools">
+    <div class="section-head">
+      <div>
+        <h2>Explore all tools</h2>
+        <p>Choose a tool and get started instantly.</p>
+      </div>
+      <span id="count" class="hint"></span>
+    </div>
+    <div class="filters" id="filters">
+      <button class="filter active" data-category="All">All tools</button>
+      <button class="filter" data-category="Calculators">Calculators</button>
+      <button class="filter" data-category="PDF">PDF tools</button>
+      <button class="filter" data-category="Images">Image tools</button>
+      <button class="filter" data-category="Text">Text tools</button>
+      <button class="filter" data-category="Social">Social media</button>
+      <button class="filter" data-category="Generators">Generators</button>
+    </div>
+    <div class="grid" id="toolGrid"></div>
+  </section>
+
+  <section class="about">
+    <h2>About ToolsNestHub</h2>
+    <p>ToolsNestHub brings useful online calculators, PDF utilities, image tools, text tools and generators together in one convenient place. Our goal is to make everyday digital tasks easier. Crafted with care by <strong>Xyriss</strong>.</p>
+  </section>
 </main>
 
 <footer>
-  <strong>ToolsNestHub</strong> · Simple tools for everyday life.
-  <br><br>
-  © 2026 ToolsNestHub. All rights reserved.
+  © 2026 ToolsNestHub · Made with ♥ by <strong>Xyriss</strong>
 </footer>
 
-<div class="modal" id="toolModal" onclick="outsideClose(event)">
-  <div class="modal-content">
-    <button class="close" onclick="closeTool()" aria-label="Close">&times;</button>
-    <h2 id="toolTitle">Tool</h2>
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <h2 id="modalTitle">Tool</h2>
+      <button class="close" id="closeModal" aria-label="Close">×</button>
+    </div>
     <div id="toolBody"></div>
   </div>
 </div>
 
 <script>
-const titles = {
-  percentage: "Percentage Calculator",
-  age: "Age Calculator",
-  word: "Word Counter",
-  date: "Date Calculator",
-  unit: "Unit Converter",
-  qr: "QR Code Generator",
-  downloader: "Social Media Link Checker"
-};
+const tools = [
+  {id:"percent",name:"Percentage Calculator",icon:"％",category:"Calculators",desc:"Calculate percentages quickly."},
+  {id:"age",name:"Age Calculator",icon:"🎂",category:"Calculators",desc:"Find your exact age in years, months and days."},
+  {id:"words",name:"Word Counter",icon:"✍️",category:"Text",desc:"Count words, characters and sentences."},
+  {id:"date",name:"Date Calculator",icon:"📅",category:"Calculators",desc:"Calculate the days between two dates."},
+  {id:"units",name:"Unit Converter",icon:"📏",category:"Calculators",desc:"Convert common length, weight and temperature units."},
+  {id:"qr",name:"QR Code Generator",icon:"▦",category:"Generators",desc:"Create and download QR codes."},
+  {id:"social",name:"Social Media Link Checker",icon:"🔗",category:"Social",desc:"Identify the platform for a social media link."},
+  {id:"imagepdf",name:"Image to PDF Converter",icon:"🖼️",category:"PDF",desc:"Turn images into a downloadable PDF."},
+  {id:"compresspdf",name:"PDF Compressor",icon:"🗜️",category:"PDF",desc:"Try basic PDF optimization in your browser."},
+  {id:"mergepdf",name:"PDF Merger",icon:"📚",category:"PDF",desc:"Combine multiple PDF files into one."},
+  {id:"jpgpdf",name:"JPG to PDF Converter",icon:"📄",category:"PDF",desc:"Convert JPG and PNG images into PDF."},
+  {id:"pdftoword",name:"PDF to Word Converter",icon:"📝",category:"PDF",desc:"Extract PDF text into an editable Word document."},
+  {id:"imagecompress",name:"Image Compressor",icon:"🌄",category:"Images",desc:"Reduce image file size in your browser."}
+];
 
-function openTool(name) {
-  const modal = document.getElementById("toolModal");
-  const title = document.getElementById("toolTitle");
-  const body = document.getElementById("toolBody");
+let currentCategory = "All";
+const $ = id => document.getElementById(id);
+const grid = $("toolGrid");
 
-  title.textContent = titles[name] || "Tool";
-
-  if (name === "percentage") {
-    body.innerHTML = `
-      <label>Percentage (%)</label>
-      <input class="field" type="number" id="percentValue" placeholder="Example: 20">
-
-      <label>Number</label>
-      <input class="field" type="number" id="percentNumber" placeholder="Example: 500">
-
-      <button class="primary full-button" onclick="calculatePercentage()">Calculate</button>
-      <div class="result hidden" id="percentResult"></div>
-    `;
-  }
-
-  else if (name === "age") {
-    body.innerHTML = `
-      <label>Date of birth</label>
-      <input class="field" type="date" id="birthDate">
-
-      <button class="primary full-button" onclick="calculateAge()">Calculate age</button>
-      <div class="result hidden" id="ageResult"></div>
-    `;
-  }
-
-  else if (name === "word") {
-    body.innerHTML = `
-      <label>Your text</label>
-      <textarea class="field" id="wordText" placeholder="Start typing..." oninput="countWords()"></textarea>
-      <div class="result" id="wordResult">
-        Words: 0<br>Characters: 0<br>Sentences: 0
-      </div>
-    `;
-  }
-
-  else if (name === "date") {
-    body.innerHTML = `
-      <label>Start date</label>
-      <input class="field" type="date" id="startDate">
-
-      <label>End date</label>
-      <input class="field" type="date" id="endDate">
-
-      <button class="primary full-button" onclick="calculateDateDifference()">Calculate difference</button>
-      <div class="result hidden" id="dateResult"></div>
-    `;
-  }
-
-  else if (name === "unit") {
-    body.innerHTML = `
-      <label>Conversion type</label>
-      <select class="field" id="unitType" onchange="updateUnitOptions()">
-        <option value="length">Length</option>
-        <option value="weight">Weight</option>
-        <option value="temperature">Temperature</option>
-      </select>
-
-      <label>Convert from</label>
-      <select class="field" id="unitFrom"></select>
-
-      <label>Convert to</label>
-      <select class="field" id="unitTo"></select>
-
-      <label>Value</label>
-      <input class="field" type="number" id="unitValue" placeholder="Enter a number">
-
-      <button class="primary full-button" onclick="convertUnit()">Convert</button>
-      <div class="result hidden" id="unitResult"></div>
-    `;
-    updateUnitOptions();
-  }
-
-  else if (name === "qr") {
-    body.innerHTML = `
-      <label>Enter text or a URL</label>
-      <textarea class="field" id="qrText" placeholder="https://example.com"></textarea>
-
-      <button class="primary full-button" onclick="generateQR()">Generate QR Code</button>
-
-      <div id="qrResult" class="hidden" style="text-align:center">
-        <div id="qrCanvas"></div>
-        <button class="primary full-button" onclick="downloadQR()">Download PNG</button>
-      </div>
-    `;
-  }
-
-  else if (name === "downloader") {
-    body.innerHTML = `
-      <p style="color:#969bb5;font-size:13px;line-height:1.7">
-        Paste a public video URL to identify its social media platform.
-      </p>
-
-      <label>Video URL</label>
-      <input class="field" id="videoURL" type="url" placeholder="Paste your video link here">
-
-      <button class="primary full-button" onclick="detectPlatform()">Detect platform</button>
-
-      <div class="result hidden" id="platformResult"></div>
-
-      <div class="notice">
-        This tool identifies links only. Downloading videos from social platforms
-        requires a compatible backend or authorized API. Only save content you own
-        or have permission to download.
-      </div>
-    `;
-  }
-
-  modal.style.display = "block";
+function renderTools(){
+  const term = $("search").value.toLowerCase().trim();
+  const shown = tools.filter(t =>
+    (currentCategory === "All" || t.category === currentCategory) &&
+    (t.name.toLowerCase().includes(term) || t.desc.toLowerCase().includes(term))
+  );
+  $("count").textContent = shown.length + " tools";
+  grid.innerHTML = shown.length ? shown.map(t => `
+    <button class="tool-card" data-tool="${t.id}">
+      <div class="tool-icon">${t.icon}</div>
+      <h3>${t.name}</h3>
+      <p>${t.desc}</p>
+      <small>${t.category} · Open tool →</small>
+    </button>
+  `).join("") : `<div class="empty">No tools found. Try another search.</div>`;
 }
 
-function closeTool() {
-  document.getElementById("toolModal").style.display = "none";
+$("search").addEventListener("input",renderTools);
+$("filters").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-category]");
+  if(!btn)return;
+  currentCategory=btn.dataset.category;
+  document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b===btn));
+  renderTools();
+});
+grid.addEventListener("click",e=>{
+  const card=e.target.closest("[data-tool]");
+  if(card)openTool(card.dataset.tool);
+});
+$("closeModal").onclick=closeTool;
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeTool()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTool()});
+
+function closeTool(){
+  $("modal").classList.remove("show");
+  $("toolBody").innerHTML="";
+}
+function openTool(id){
+  const tool=tools.find(t=>t.id===id);
+  if(!tool)return;
+  $("modalTitle").textContent=tool.name;
+  $("toolBody").innerHTML=toolMarkup(id);
+  $("modal").classList.add("show");
+  if(id==="qr")$("qrText").focus();
 }
 
-function outsideClose(event) {
-  if (event.target.id === "toolModal") {
-    closeTool();
+function toolMarkup(id){
+  switch(id){
+    case "percent": return `
+      <label>What is the percentage?</label><input class="field" id="p1" type="number" placeholder="Example: 20">
+      <label>Of which number?</label><input class="field" id="p2" type="number" placeholder="Example: 500">
+      <button class="action" onclick="calcPercent()">Calculate</button><div class="result" id="result">Your answer will appear here.</div>`;
+    case "age": return `
+      <label>Your date of birth</label><input class="field" id="birth" type="date">
+      <button class="action" onclick="calcAge()">Calculate age</button><div class="result" id="result">Your age will appear here.</div>`;
+    case "words": return `
+      <label>Enter or paste your text</label><textarea class="field" id="wordText" rows="7" placeholder="Start typing..."></textarea>
+      <div class="result" id="wordResult">Words: 0 · Characters: 0 · Sentences: 0</div>`;
+    case "date": return `
+      <label>Start date</label><input class="field" id="date1" type="date">
+      <label>End date</label><input class="field" id="date2" type="date">
+      <button class="action" onclick="calcDates()">Calculate difference</button><div class="result" id="result">The difference will appear here.</div>`;
+    case "units": return `
+      <label>Conversion type</label><select class="field" id="unitType"><option value="km">Kilometres to miles</option><option value="miles">Miles to kilometres</option><option value="kg">Kilograms to pounds</option><option value="lb">Pounds to kilograms</option><option value="c">Celsius to Fahrenheit</option><option value="f">Fahrenheit to Celsius</option></select>
+      <label>Value</label><input class="field" id="unitValue" type="number" placeholder="Enter a value">
+      <button class="action" onclick="convertUnit()">Convert</button><div class="result" id="result">Your conversion will appear here.</div>`;
+    case "qr": return `
+      <label>Enter text or a website URL</label><input class="field" id="qrText" placeholder="https://example.com">
+      <button class="action" onclick="generateQR()">Generate QR code</button>
+      <button class="action secondary" onclick="downloadQR()">Download PNG</button>
+      <div class="result"><div id="qrCanvas"></div></div><p class="hint">Scan the black-and-white square with your phone camera.</p>`;
+    case "social": return `
+      <label>Paste a social media link</label><input class="field" id="socialUrl" placeholder="https://www.instagram.com/...">
+      <button class="action" onclick="checkSocial()">Check link</button>
+      <div class="result" id="result">Supported platforms: Instagram, Facebook, TikTok, Pinterest and YouTube.</div>
+      <p class="hint">This tool identifies links. It does not download videos. Only download content you own or have permission to use.</p>`;
+    case "imagepdf":
+    case "jpgpdf": return `
+      <label>Select one or more images</label><input class="field file" id="imageFiles" type="file" accept="image/*" multiple>
+      <button class="action" onclick="imagesToPDF()">Create PDF</button>
+      <div class="result" id="result">Your images will be combined into a PDF.</div>
+      <p class="hint">Choose JPG, PNG or other browser-supported image formats.</p>`;
+    case "mergepdf": return `
+      <label>Select two or more PDF files</label><input class="field file" id="pdfFiles" type="file" accept="application/pdf,.pdf" multiple>
+      <button class="action" onclick="mergePDFs()">Merge PDFs</button>
+      <div class="result" id="result">Select PDFs in the order you want them merged.</div>`;
+    case "compresspdf": return `
+      <label>Select a PDF file</label><input class="field file" id="compressFile" type="file" accept="application/pdf,.pdf">
+      <button class="action" onclick="compressPDF()">Optimize PDF</button>
+      <div class="result" id="result">This performs basic PDF re-saving. It may not reduce every file's size.</div>`;
+    case "pdftoword": return `
+      <label>Select a PDF file</label><input class="field file" id="wordPDF" type="file" accept="application/pdf,.pdf">
+      <button class="action" onclick="pdfToWord()">Convert text to Word</button>
+      <div class="result" id="result">Extracts selectable text into a .docx file. Original page layout and images may not be preserved.</div>`;
+    case "imagecompress": return `
+      <label>Select an image</label><input class="field file" id="imageCompressFile" type="file" accept="image/*">
+      <label>Image quality (lower means smaller)</label><input class="field" id="imageQuality" type="range" min="30" max="95" value="75">
+      <button class="action" onclick="compressImage()">Compress image</button>
+      <div class="result" id="result">Your compressed image will be downloaded as JPG.</div>`;
+    default:return `<p>Tool not found.</p>`;
   }
 }
 
-function searchTools() {
-  const query = document.getElementById("searchInput").value.toLowerCase().trim();
-  const cards = document.querySelectorAll(".tool-card");
-  let visible = 0;
-
-  cards.forEach(function(card) {
-    const content = (card.innerText + " " + card.dataset.search).toLowerCase();
-    const matches = content.includes(query);
-    card.style.display = matches ? "" : "none";
-    if (matches) visible++;
+function showResult(message){$("result").textContent=message}
+function downloadBlob(blob,name){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function readFile(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result);
+    reader.onerror=()=>reject(new Error("Could not read the file."));
+    reader.readAsArrayBuffer(file);
   });
-
-  document.getElementById("emptyMessage").style.display =
-    visible === 0 ? "block" : "none";
 }
-
-function calculatePercentage() {
-  const p = document.getElementById("percentValue").value;
-  const n = document.getElementById("percentNumber").value;
-
-  if (p === "" || n === "") {
-    alert("Please enter both numbers.");
-    return;
-  }
-
-  const answer = Number(p) / 100 * Number(n);
-  const result = document.getElementById("percentResult");
-  result.textContent = p + "% of " + n + " = " + answer;
-  result.classList.remove("hidden");
-}
-
-function calculateAge() {
-  const value = document.getElementById("birthDate").value;
-
-  if (!value) {
-    alert("Please select your date of birth.");
-    return;
-  }
-
-  const birth = new Date(value + "T00:00:00");
-  const today = new Date();
-  today.setHours(0,0,0,0);
-
-  if (birth > today) {
-    alert("Date of birth cannot be in the future.");
-    return;
-  }
-
-  let years = today.getFullYear() - birth.getFullYear();
-  let months = today.getMonth() - birth.getMonth();
-  let days = today.getDate() - birth.getDate();
-
-  if (days < 0) {
-    months--;
-    days += new Date(today.getFullYear(),today.getMonth(),0).getDate();
-  }
-
-  if (months < 0) {
-    years--;
-    months += 12;
-  }
-
-  const result = document.getElementById("ageResult");
-  result.textContent = "Your age is " + years + " years, " +
-    months + " months and " + days + " days.";
-  result.classList.remove("hidden");
-}
-
-function countWords() {
-  const text = document.getElementById("wordText").value;
-  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-  const characters = text.length;
-  const sentences = text.trim() ? (text.match(/[.!?]+/g) || []).length : 0;
-
-  document.getElementById("wordResult").innerHTML =
-    "Words: " + words +
-    "<br>Characters: " + characters +
-    "<br>Sentences: " + sentences;
-}
-
-function calculateDateDifference() {
-  const a = document.getElementById("startDate").value;
-  const b = document.getElementById("endDate").value;
-
-  if (!a || !b) {
-    alert("Please select both dates.");
-    return;
-  }
-
-  const start = new Date(a + "T00:00:00Z");
-  const end = new Date(b + "T00:00:00Z");
-  const days = Math.abs(Math.round((end - start) / 86400000));
-
-  const result = document.getElementById("dateResult");
-  result.textContent = "Difference: " + days + " days.";
-  result.classList.remove("hidden");
-}
-
-const unitOptions = {
-  length: ["Meter","Kilometer","Centimeter","Mile","Foot","Inch"],
-  weight: ["Kilogram","Gram","Pound","Ounce"],
-  temperature: ["Celsius","Fahrenheit","Kelvin"]
-};
-
-function updateUnitOptions() {
-  const type = document.getElementById("unitType").value;
-  const from = document.getElementById("unitFrom");
-  const to = document.getElementById("unitTo");
-
-  from.innerHTML = "";
-  to.innerHTML = "";
-
-  unitOptions[type].forEach(function(unit) {
-    from.add(new Option(unit,unit));
-    to.add(new Option(unit,unit));
+function loadImage(file){
+  return new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(file);
+    const img=new Image();
+    img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};
+    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("Could not open image."))};
+    img.src=url;
   });
-
-  if (to.options.length > 1) to.selectedIndex = 1;
 }
 
-function convertUnit() {
-  const type = document.getElementById("unitType").value;
-  const from = document.getElementById("unitFrom").value;
-  const to = document.getElementById("unitTo").value;
-  const input = document.getElementById("unitValue").value;
-
-  if (input === "" || !Number.isFinite(Number(input))) {
-    alert("Please enter a valid number.");
-    return;
+function calcPercent(){
+  const a=Number($("p1").value),b=Number($("p2").value);
+  if($("p1").value===""||$("p2").value==="")return showResult("Please enter both numbers.");
+  showResult(`${a}% of ${b} = ${(a/100*b).toLocaleString(undefined,{maximumFractionDigits:6})}`);
+}
+function calcAge(){
+  const value=$("birth").value;
+  if(!value)return showResult("Please select your date of birth.");
+  const birth=new Date(value+"T00:00:00"),today=new Date();
+  if(birth>today)return showResult("Date of birth cannot be in the future.");
+  let years=today.getFullYear()-birth.getFullYear();
+  let months=today.getMonth()-birth.getMonth();
+  let days=today.getDate()-birth.getDate();
+  if(days<0){months--;days+=new Date(today.getFullYear(),today.getMonth(),0).getDate()}
+  if(months<0){years--;months+=12}
+  showResult(`You are ${years} years, ${months} months and ${days} days old.`);
+}
+$("toolBody").addEventListener("input",e=>{
+  if(e.target.id==="wordText"){
+    const text=e.target.value;
+    const words=text.trim()?text.trim().split(/\s+/).length:0;
+    const chars=text.length;
+    const sentences=text.trim()?text.split(/[.!?]+/).filter(s=>s.trim()).length:0;
+    $("wordResult").textContent=`Words: ${words} · Characters: ${chars} · Sentences: ${sentences}`;
   }
-
-  const value = Number(input);
-  let answer;
-
-  if (type === "length") {
-    const factors = {
-      Meter:1,
-      Kilometer:1000,
-      Centimeter:0.01,
-      Mile:1609.344,
-      Foot:0.3048,
-      Inch:0.0254
+});
+function calcDates(){
+  if(!$("date1").value||!$("date2").value)return showResult("Please select both dates.");
+  const a=new Date($("date1").value+"T00:00:00");
+  const b=new Date($("date2").value+"T00:00:00");
+  const days=Math.round(Math.abs(b-a)/86400000);
+  showResult(`Difference: ${days.toLocaleString()} days.`);
+}
+function convertUnit(){
+  const value=Number($("unitValue").value),type=$("unitType").value;
+  if($("unitValue").value==="")return showResult("Please enter a value.");
+  const conversions={
+    km:[value*.621371,"miles"],miles:[value/ .621371,"kilometres"],
+    kg:[value*2.20462,"pounds"],lb:[value/2.20462,"kilograms"],
+    c:[value*9/5+32,"°F"],f:[(value-32)*5/9,"°C"]
+  };
+  const [answer,label]=conversions[type];
+  showResult(`${value} = ${answer.toLocaleString(undefined,{maximumFractionDigits:5})} ${label}`);
+}
+function generateQR(){
+  const text=$("qrText").value.trim();
+  if(!text)return showResult("Please enter text or a URL.");
+  $("qrCanvas").innerHTML="";
+  new QRCode($("qrCanvas"),{text,width:220,height:220,colorDark:"#000000",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});
+}
+function downloadQR(){
+  const holder=$("qrCanvas");
+  const img=holder.querySelector("img");
+  const canvas=holder.querySelector("canvas");
+  let url="";
+  if(canvas)url=canvas.toDataURL("image/png");
+  else if(img)url=img.src;
+  if(!url)return alert("Generate a QR code first.");
+  const a=document.createElement("a");a.href=url;a.download="ToolsNestHub-QR.png";a.click();
+}
+function checkSocial(){
+  const raw=$("socialUrl").value.trim();
+  try{
+    const host=new URL(raw).hostname.toLowerCase().replace(/^www\./,"");
+    const platforms={
+      "instagram.com":"Instagram","facebook.com":"Facebook","fb.watch":"Facebook",
+      "tiktok.com":"TikTok","pinterest.com":"Pinterest","pin.it":"Pinterest",
+      "youtube.com":"YouTube","youtu.be":"YouTube"
     };
-    answer = value * factors[from] / factors[to];
-  }
-
-  else if (type === "weight") {
-    const factors = {
-      Kilogram:1,
-      Gram:0.001,
-      Pound:0.45359237,
-      Ounce:0.028349523125
-    };
-    answer = value * factors[from] / factors[to];
-  }
-
-  else {
-    let celsius = value;
-
-    if (from === "Fahrenheit") celsius = (value - 32) * 5 / 9;
-    if (from === "Kelvin") celsius = value - 273.15;
-
-    if (to === "Fahrenheit") answer = celsius * 9 / 5 + 32;
-    else if (to === "Kelvin") answer = celsius + 273.15;
-    else answer = celsius;
-  }
-
-  const result = document.getElementById("unitResult");
-  result.textContent = value + " " + from + " = " +
-    Number(answer.toFixed(6)) + " " + to;
-  result.classList.remove("hidden");
+    const match=Object.entries(platforms).find(([domain])=>host===domain||host.endsWith("."+domain));
+    showResult(match?`Platform detected: ${match[1]}`:"This does not look like a supported social media link.");
+  }catch(e){showResult("Please enter a valid link beginning with https://")}
 }
 
-function generateQR() {
-  const text = document.getElementById("qrText").value.trim();
-  const canvas = document.getElementById("qrCanvas");
-
-  if (!text) {
-    alert("Please enter text or a URL.");
-    return;
-  }
-
-  if (typeof QRCode === "undefined") {
-    alert("QR Code library could not load. Check your internet connection.");
-    return;
-  }
-
-  canvas.innerHTML = "";
-
-  new QRCode(canvas,{
-    text:text,
-    width:220,
-    height:220,
-    colorDark:"#000000",
-    colorLight:"#ffffff",
-    correctLevel:QRCode.CorrectLevel.H
-  });
-
-  document.getElementById("qrResult").classList.remove("hidden");
+async function imagesToPDF(){
+  const files=[...$("imageFiles").files];
+  if(!files.length)return showResult("Please select at least one image.");
+  try{
+    showResult("Creating your PDF...");
+    const {jsPDF}=window.jspdf;
+    const pdf=new jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
+    for(let i=0;i<files.length;i++){
+      const img=await loadImage(files[i]);
+      const canvas=document.createElement("canvas");
+      canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+      canvas.getContext("2d").drawImage(img,0,0);
+      const data=canvas.toDataURL("image/jpeg",.92);
+      if(i>0)pdf.addPage();
+      const pageW=210,pageH=297,margin=10;
+      const scale=Math.min((pageW-margin*2)/img.width,(pageH-margin*2)/img.height);
+      const w=img.width*scale,h=img.height*scale;
+      pdf.addImage(data,"JPEG",(pageW-w)/2,(pageH-h)/2,w,h);
+    }
+    pdf.save("ToolsNestHub-Images.pdf");
+    showResult("Your PDF has been created and downloaded.");
+  }catch(e){showResult("Could not create PDF: "+e.message)}
 }
 
-function downloadQR() {
-  const canvas = document.querySelector("#qrCanvas canvas");
-  const image = document.querySelector("#qrCanvas img");
-
-  let url;
-
-  if (canvas) {
-    url = canvas.toDataURL("image/png");
-  } else if (image) {
-    url = image.src;
-  } else {
-    alert("Generate a QR code first.");
-    return;
-  }
-
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "toolnest-qr-code.png";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
+async function mergePDFs(){
+  const files=[...$("pdfFiles").files];
+  if(files.length<2)return showResult("Please select at least two PDF files.");
+  try{
+    showResult("Merging PDFs...");
+    const merged=await PDFLib.PDFDocument.create();
+    for(const file of files){
+      const source=await PDFLib.PDFDocument.load(await readFile(file));
+      const pages=await merged.copyPages(source,source.getPageIndices());
+      pages.forEach(page=>merged.addPage(page));
+    }
+    const bytes=await merged.save();
+    downloadBlob(new Blob([bytes],{type:"application/pdf"}),"ToolsNestHub-Merged.pdf");
+    showResult("Your merged PDF has been downloaded.");
+  }catch(e){showResult("Could not merge PDFs. Check that the files are valid and not password-protected.")}
 }
 
-function detectPlatform() {
-  const input = document.getElementById("videoURL").value.trim();
-  const result = document.getElementById("platformResult");
-
-  if (!input) {
-    alert("Please paste a video URL.");
-    return;
-  }
-
-  let url;
-
-  try {
-    url = new URL(input);
-  } catch (error) {
-    alert("Please enter a valid URL, including https://");
-    return;
-  }
-
-  const host = url.hostname.toLowerCase().replace(/^www\./,"");
-  let platform = "";
-
-  if (host === "instagram.com" || host === "instagr.am") {
-    platform = "Instagram";
-  } else if (
-    host === "facebook.com" ||
-    host === "fb.watch" ||
-    host === "m.facebook.com"
-  ) {
-    platform = "Facebook";
-  } else if (
-    host === "tiktok.com" ||
-    host === "vm.tiktok.com" ||
-    host === "vt.tiktok.com"
-  ) {
-    platform = "TikTok";
-  } else if (
-    host === "youtube.com" ||
-    host === "youtu.be" ||
-    host === "m.youtube.com"
-  ) {
-    platform = "YouTube";
-  } else if (
-    host === "pinterest.com" ||
-    host === "pin.it"
-  ) {
-    platform = "Pinterest";
-  }
-
-  if (!platform) {
-    result.textContent = "Sorry, this platform is not currently supported.";
-    result.classList.remove("hidden");
-    return;
-  }
-
-  result.innerHTML =
-    "<strong>Platform detected: " + platform + "</strong><br>" +
-    "Your link is recognised. This page does not fetch or download the video.";
-
-  result.classList.remove("hidden");
+async function compressPDF(){
+  const file=$("compressFile").files[0];
+  if(!file)return showResult("Please select a PDF file.");
+  try{
+    showResult("Optimizing PDF...");
+    const pdf=await PDFLib.PDFDocument.load(await readFile(file));
+    const bytes=await pdf.save({useObjectStreams:true});
+    downloadBlob(new Blob([bytes],{type:"application/pdf"}),"ToolsNestHub-Optimized.pdf");
+    const before=(file.size/1024).toFixed(1),after=(bytes.length/1024).toFixed(1);
+    showResult(`Original: ${before} KB. New file: ${after} KB. Basic optimization completed; some PDFs may not become smaller.`);
+  }catch(e){showResult("Could not process this PDF. It may be damaged or password-protected.")}
 }
+
+async function pdfToWord(){
+  const file=$("wordPDF").files[0];
+  if(!file)return showResult("Please select a PDF file.");
+  try{
+    showResult("Extracting text from PDF...");
+    pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    const data=new Uint8Array(await readFile(file));
+    const pdf=await pdfjsLib.getDocument({data}).promise;
+    const paragraphs=[];
+    for(let i=1;i<=pdf.numPages;i++){
+      const page=await pdf.getPage(i);
+      const content=await page.getTextContent();
+      const text=content.items.map(item=>item.str).join(" ");
+      paragraphs.push(new docx.Paragraph({text:`Page ${i}`,heading:docx.HeadingLevel.HEADING_2}));
+      paragraphs.push(new docx.Paragraph({text:text||"[No selectable text on this page]"}));
+    }
+    const doc=new docx.Document({sections:[{children:paragraphs}]});
+    const blob=await docx.Packer.toBlob(doc);
+    downloadBlob(blob,"ToolsNestHub-Converted.docx");
+    showResult("Your editable Word document has been downloaded. Text is extracted; original formatting may differ.");
+  }catch(e){showResult("Could not convert this PDF. It may be scanned, damaged or password-protected.")}
+}
+
+async function compressImage(){
+  const file=$("imageCompressFile").files[0];
+  if(!file)return showResult("Please select an image.");
+  try{
+    const img=await loadImage(file);
+    const canvas=document.createElement("canvas");
+    canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+    canvas.getContext("2d").drawImage(img,0,0);
+    const quality=Number($("imageQuality").value)/100;
+    canvas.toBlob(blob=>{
+      if(!blob)return showResult("Could not compress this image.");
+      downloadBlob(blob,"ToolsNestHub-Compressed.jpg");
+      showResult(`Original size: ${(file.size/1024).toFixed(1)} KB. Compressed size: ${(blob.size/1024).toFixed(1)} KB.`);
+    },"image/jpeg",quality);
+  }catch(e){showResult("Could not compress this image.")}
+}
+
+renderTools();
 </script>
-
 </body>
 </html>
 ```
