@@ -19,6 +19,7 @@ footer{border-top:1px solid #ffffff12;padding:28px 0 40px;color:var(--muted);fon
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.hero{padding:55px 0 28px}.hero p{font-size:15px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.workspace{padding:17px}.section-head p{display:none}}
 @media(max-width:430px){.grid{grid-template-columns:1fr}.tool-card{min-height:unset;padding:17px}.hero h1{letter-spacing:-1.8px}.navtag{font-size:11px}}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>  
 </head>
 <body>
 <header><div class="wrap nav"><div class="brand">tool<span>nest</span>.</div><div class="navtag">FREE TOOLS · NO SIGN-UP</div></div></header>
@@ -36,6 +37,7 @@ footer{border-top:1px solid #ffffff12;padding:28px 0 40px;color:var(--muted);fon
 <button class="tool-card" data-tool="words"><span class="tool-icon">Aa</span><strong>Word Counter</strong><small>Count words, characters and sentences.</small></button>
 <button class="tool-card" data-tool="date"><span class="tool-icon">▦</span><strong>Date Calculator</strong><small>Find the days between two dates.</small></button>
 <button class="tool-card" data-tool="units"><span class="tool-icon">⇄</span><strong>Unit Converter</strong><small>Convert length, weight and temperature.</small></button>
+  <button class="tool-card" data-tool="qr"><span class="tool-icon">▦</span><strong>QR Code Generator</strong><small>Create QR codes for links and text.</small></button>
 </section>
 <section class="workspace" id="workspace" aria-live="polite">
 <div class="worktop"><h2 id="toolTitle">Tool</h2><button class="back" id="back">← All tools</button></div>
@@ -46,7 +48,7 @@ footer{border-top:1px solid #ffffff12;padding:28px 0 40px;color:var(--muted);fon
 <footer><div class="wrap foot"><span>© <span id="year"></span> Toolnest. Simple tools, made useful.</span><span><a href="#" onclick="showInfo('About','Toolnest is a collection of simple browser-based utilities.');return false">About</a><a href="#" onclick="showInfo('Privacy','Your inputs are processed in your browser for these tools. This starter site does not send your data to a server.');return false">Privacy</a><a href="mailto:hello@example.com">Contact</a></span></div></footer>
 <script>
 const $=s=>document.querySelector(s);
-const titles={percent:'Percentage Calculator',age:'Age Calculator',words:'Word Counter',date:'Date Calculator',units:'Unit Converter'};
+const titles={percent:'Percentage Calculator',age:'Age Calculator',words:'Word Counter',date:'Date Calculator',units:'Unit Converter',qr:'QR Code Generator'};
 function showInfo(title,msg){$('#toolTitle').textContent=title;$('#toolBody').innerHTML='<p>'+msg+'</p>';$('#workspace').classList.add('active');$('#workspace').scrollIntoView({behavior:'smooth'});}
 function field(label,id,type='number',placeholder=''){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}"></div>`}
 function openTool(name){$('#toolTitle').textContent=titles[name];$('#workspace').classList.add('active');let body='';
@@ -55,6 +57,33 @@ if(name==='age')body=`<div class="fields">${field('Date of birth','birth','date'
 if(name==='words')body=`<div class="fields"><div class="field full"><label for="textin">Enter or paste your text</label><textarea id="textin" placeholder="Start typing or paste your text here..." oninput="countWords()"></textarea></div></div><div class="result" id="out">0 words · 0 characters · 0 sentences</div>`;
 if(name==='date')body=`<div class="fields">${field('Start date','start','date')}${field('End date','end','date')}</div><p><button class="action" onclick="calcDate()">Calculate difference</button></p><div class="result" id="out">The date difference will appear here.</div>`;
 if(name==='units')body=`<div class="fields"><div class="field"><label for="kind">Conversion type</label><select id="kind" onchange="unitOptions()"><option value="length">Length</option><option value="weight">Weight</option><option value="temp">Temperature</option></select></div>${field('Value','unitval')}<div class="field"><label for="from">From</label><select id="from"></select></div><div class="field"><label for="to">To</label><select id="to"></select></div></div><p><button class="action" onclick="convertUnit()">Convert</button></p><div class="result" id="out">Your conversion will appear here.</div>`;
+  if(name==='qr')body=`
+<div class="fields">
+  <div class="field full">
+    <label>Enter URL or Text</label>
+    <textarea id="qrText" placeholder="https://example.com"></textarea>
+  </div>
+</div>
+<p><button class="action" onclick="generateQR()">Generate QR Code</button></p>
+<div id="qrResult" style="display:none;text-align:center">
+  <h3>Your QR Code</h3>
+  <div id="qrCanvas" style="display:inline-block;padding:12px;background:white;border-radius:10px"></div>
+  <p><button class="action" onclick="downloadQR()">Download PNG</button></p>
+</div>
+`;
+<div class="fields">
+  <div class="field full">
+    <label>Enter URL or Text</label>
+    <textarea id="qrText" placeholder="https://example.com"></textarea>
+  </div>
+</div>
+<p><button class="action" onclick="generateQR()">Generate QR Code</button></p>
+<div id="qrResult" style="display:none;text-align:center">
+  <h3>Your QR Code</h3>
+  <div id="qrCanvas" style="display:inline-block;padding:12px;background:white;border-radius:10px"></div>
+  <p><button class="action" onclick="downloadQR()">Download PNG</button></p>
+</div>
+`;
 $('#toolBody').innerHTML=body;if(name==='units')unitOptions();$('#workspace').scrollIntoView({behavior:'smooth',block:'start'});}
 $('#toolGrid').addEventListener('click',e=>{let b=e.target.closest('[data-tool]');if(b)openTool(b.dataset.tool)});
 $('#back').onclick=()=>{$('#workspace').classList.remove('active');$('#toolGrid').scrollIntoView({behavior:'smooth'});};
@@ -68,6 +97,46 @@ function unitOptions(){let k=$('#kind').value,keys=Object.keys(opts[k]);$('#from
 function convertUnit(){let k=$('#kind').value,v=num('unitval'),a=$('#from').value,b=$('#to').value;if($('#unitval').value===''||!Number.isFinite(v)){ $('#out').textContent='Please enter a value.';return}let r;if(k==='temp'){let c=a==='Celsius'?v:a==='Fahrenheit'?(v-32)*5/9:v-273.15;r=b==='Celsius'?c:b==='Fahrenheit'?c*9/5+32:c+273.15}else r=v*opts[k][a]/opts[k][b];$('#out').innerHTML=`<strong>${r.toLocaleString(undefined,{maximumFractionDigits:8})} ${b}</strong>`}
 $('#search').addEventListener('input',e=>{let q=e.target.value.toLowerCase();document.querySelectorAll('.tool-card').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none')});
 $('#year').textContent=new Date().getFullYear();
+function generateQR(){
+  const text=$('#qrText').value.trim();
+
+  if(!text){
+    alert('Please enter text or a URL.');
+    return;
+  }
+
+  if(typeof QRCode==='undefined'){
+    alert('QR library failed to load.');
+    return;
+  }
+
+  $('#qrCanvas').innerHTML='';
+
+  new QRCode($('#qrCanvas'),{
+    text:text,
+    width:220,
+    height:220,
+    colorDark:'#000000',
+    colorLight:'#ffffff',
+    correctLevel:QRCode.CorrectLevel.H
+  });
+
+  $('#qrResult').style.display='block';
+}
+
+function downloadQR(){
+  const canvas=document.querySelector('#qrCanvas canvas');
+
+  if(!canvas){
+    alert('Generate a QR code first.');
+    return;
+  }
+
+  const link=document.createElement('a');
+  link.download='ToolsNestHub-QR.png';
+  link.href=canvas.toDataURL('image/png');
+  link.click();
+}                        
 </script>
 </body>
 </html>
