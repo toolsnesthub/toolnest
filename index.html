@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10131b">
-<meta name="description" content="ToolsNestHub offers free online calculators, PDF tools, image tools, QR codes and text utilities.">
-<title>ToolsNestHub – Free Online Tools, Calculators & PDF Tools</title>
+<meta name="description" content="ToolsNestHub offers free online calculators, PDF tools, image tools, QR codes, text utilities and AI tools.">
+<title>ToolsNestHub – Free Online Tools, AI Tools, Calculators & PDF Tools</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -137,16 +137,22 @@ label{font-size:12px;color:var(--muted);display:block;margin-top:12px}
   color:white;font-weight:700;font-size:13px;margin:5px 5px 5px 0;
 }
 .action.secondary{background:#30394f}
+.action:disabled{opacity:.55;cursor:not-allowed}
 .result{
   background:#111622;border:1px solid var(--border);border-radius:12px;
   padding:14px;margin-top:14px;font-size:13px;line-height:1.7;
-  color:#dce2f3;overflow-wrap:anywhere;
+  color:#dce2f3;overflow-wrap:anywhere;white-space:pre-wrap;
 }
 .hint{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
 .file{font-size:12px}
 #qrCanvas{background:white;padding:12px;border-radius:12px;display:inline-block;margin-top:12px}
 #qrCanvas img{display:block}
 .hidden{display:none!important}
+.ai-label{
+  display:inline-block;padding:5px 9px;border-radius:20px;
+  color:#c6bcff;background:rgba(139,124,255,.15);
+  font-size:10px;font-weight:700;margin-bottom:10px;
+}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){
   .grid{grid-template-columns:1fr}
@@ -156,7 +162,6 @@ label{font-size:12px;color:var(--muted);display:block;margin-top:12px}
 }
 </style>
 
-<!-- Browser libraries for QR codes, PDFs and Word documents -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -199,13 +204,14 @@ label{font-size:12px;color:var(--muted);display:block;margin-top:12px}
       <button class="filter" data-category="Text">Text tools</button>
       <button class="filter" data-category="Social">Social media</button>
       <button class="filter" data-category="Generators">Generators</button>
+      <button class="filter" data-category="AI">AI tools</button>
     </div>
     <div class="grid" id="toolGrid"></div>
   </section>
 
   <section class="about">
     <h2>About ToolsNestHub</h2>
-    <p>ToolsNestHub brings useful online calculators, PDF utilities, image tools, text tools and generators together in one convenient place. Our goal is to make everyday digital tasks easier. Crafted with care by <strong>Xyriss</strong>.</p>
+    <p>ToolsNestHub brings useful online calculators, PDF utilities, image tools, text tools, AI tools and generators together in one convenient place. Our goal is to make everyday digital tasks easier. Crafted with care by <strong>Xyriss</strong>.</p>
   </section>
 </main>
 
@@ -224,6 +230,8 @@ label{font-size:12px;color:var(--muted);display:block;margin-top:12px}
 </div>
 
 <script>
+const AI_ENDPOINT = "https://toolsnesthub-ai.adnanmak58.workers.dev/";
+
 const tools = [
   {id:"percent",name:"Percentage Calculator",icon:"％",category:"Calculators",desc:"Calculate percentages quickly."},
   {id:"age",name:"Age Calculator",icon:"🎂",category:"Calculators",desc:"Find your exact age in years, months and days."},
@@ -237,7 +245,13 @@ const tools = [
   {id:"mergepdf",name:"PDF Merger",icon:"📚",category:"PDF",desc:"Combine multiple PDF files into one."},
   {id:"jpgpdf",name:"JPG to PDF Converter",icon:"📄",category:"PDF",desc:"Convert JPG and PNG images into PDF."},
   {id:"pdftoword",name:"PDF to Word Converter",icon:"📝",category:"PDF",desc:"Extract PDF text into an editable Word document."},
-  {id:"imagecompress",name:"Image Compressor",icon:"🌄",category:"Images",desc:"Reduce image file size in your browser."}
+  {id:"imagecompress",name:"Image Compressor",icon:"🌄",category:"Images",desc:"Reduce image file size in your browser."},
+
+  {id:"ai-rewrite",name:"AI Text Rewriter",icon:"✨",category:"AI",desc:"Rewrite text in a clearer or more polished style."},
+  {id:"ai-caption",name:"AI Caption Generator",icon:"📱",category:"AI",desc:"Create engaging captions for social media."},
+  {id:"ai-email",name:"AI Email Writer",icon:"✉️",category:"AI",desc:"Draft professional or friendly emails."},
+  {id:"ai-story",name:"AI Story Generator",icon:"📖",category:"AI",desc:"Turn your ideas into creative stories."},
+  {id:"ai-image",name:"AI Image Prompt Generator",icon:"🎨",category:"AI",desc:"Create detailed prompts for AI image generators."}
 ];
 
 let currentCategory = "All";
@@ -343,8 +357,63 @@ function toolMarkup(id){
       <label>Image quality (lower means smaller)</label><input class="field" id="imageQuality" type="range" min="30" max="95" value="75">
       <button class="action" onclick="compressImage()">Compress image</button>
       <div class="result" id="result">Your compressed image will be downloaded as JPG.</div>`;
+
+    case "ai-rewrite": return aiMarkup(
+      "Enter the text you want rewritten",
+      "Paste your text here...",
+      "Rewrite the text while keeping its original meaning. Make it clear, natural and engaging. Do not add facts.",
+      "Rewrite text"
+    );
+    case "ai-caption": return aiMarkup(
+      "Describe your photo or post",
+      "Example: A beautiful sunset at the beach...",
+      "Create 5 engaging social media captions based on this description. Make them natural, catchy and suitable for the requested platform.",
+      "Generate captions",
+      true
+    );
+    case "ai-email": return aiMarkup(
+      "What should the email be about?",
+      "Example: Ask my teacher for an extension...",
+      "Write a well-structured email based on these details. Include a suitable subject line and greeting. Use a polite, natural tone.",
+      "Write email",
+      true
+    );
+    case "ai-story": return aiMarkup(
+      "Describe your story idea",
+      "Example: A young explorer discovers a hidden world...",
+      "Write an original, engaging short story based on this idea. Give it a suitable title, a beginning, middle and satisfying ending.",
+      "Generate story",
+      true
+    );
+    case "ai-image": return aiMarkup(
+      "What image do you want to create?",
+      "Example: A futuristic city floating above the clouds...",
+      "Create a detailed, high-quality AI image-generation prompt based on this idea. Include subject, environment, composition, lighting, colours, mood, camera perspective and visual style. Return the final prompt clearly. Do not claim to generate an image.",
+      "Create image prompt",
+      true
+    );
     default:return `<p>Tool not found.</p>`;
   }
+}
+
+function aiMarkup(label,placeholder,instruction,buttonText,extra=false){
+  return `
+    <div class="ai-label">✦ POWERED BY AI</div>
+    <label>${label}</label>
+    <textarea class="field" id="aiInput" rows="6" maxlength="2000" placeholder="${placeholder}"></textarea>
+    ${extra ? `
+      <label>Optional style or tone</label>
+      <select class="field" id="aiStyle">
+        <option value="Natural and balanced">Natural and balanced</option>
+        <option value="Professional">Professional</option>
+        <option value="Friendly and casual">Friendly and casual</option>
+        <option value="Creative and expressive">Creative and expressive</option>
+        <option value="Short and simple">Short and simple</option>
+      </select>` : ""}
+    <button class="action" id="aiGenerateButton" onclick="generateAI('${instruction.replace(/'/g,"\\'")}','${buttonText}')">${buttonText}</button>
+    <button class="action secondary" onclick="copyAIResult()">Copy result</button>
+    <div class="result" id="aiResult">Your AI result will appear here.</div>
+    <p class="hint">Your text is sent to the ToolsNestHub AI service to generate a response. Avoid entering passwords or sensitive personal information.</p>`;
 }
 
 function showResult(message){$("result").textContent=message}
@@ -370,6 +439,77 @@ function loadImage(file){
     img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("Could not open image."))};
     img.src=url;
   });
+}
+
+/* AI TOOLS */
+async function generateAI(instruction,buttonText){
+  const input=$("aiInput");
+  const resultBox=$("aiResult");
+  const button=$("aiGenerateButton");
+  if(!input || !input.value.trim()){
+    if(resultBox)resultBox.textContent="Please enter some details first.";
+    return;
+  }
+
+  const userText=input.value.trim();
+  const style=$("aiStyle") ? $("aiStyle").value : "Natural and balanced";
+
+  const prompt =
+    instruction +
+    "\n\nPreferred style or tone: " + style +
+    "\n\nUser's request:\n" + userText;
+
+  button.disabled=true;
+  button.textContent="Generating...";
+  resultBox.textContent="Please wait. AI is preparing your result...";
+
+  try{
+    const response=await fetch(AI_ENDPOINT,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({prompt})
+    });
+
+    const data=await response.json();
+
+    if(!response.ok){
+      throw new Error(data.error || "The AI service could not process your request.");
+    }
+
+    let answer="";
+    if(typeof data.result==="string"){
+      answer=data.result;
+    }else if(data.result && typeof data.result.response==="string"){
+      answer=data.result.response;
+    }else if(data.result && typeof data.result.output_text==="string"){
+      answer=data.result.output_text;
+    }else{
+      answer=JSON.stringify(data.result,null,2);
+    }
+
+    resultBox.textContent=answer || "The AI returned an empty response. Please try again.";
+
+  }catch(error){
+    resultBox.textContent="Sorry, something went wrong: "+error.message+
+      "\n\nPlease try again later. If this continues, the AI service may need configuration.";
+  }finally{
+    button.disabled=false;
+    button.textContent=buttonText;
+  }
+}
+
+async function copyAIResult(){
+  const result=$("aiResult");
+  if(!result || !result.textContent.trim()){
+    alert("There is no result to copy yet.");
+    return;
+  }
+  try{
+    await navigator.clipboard.writeText(result.textContent);
+    alert("Result copied!");
+  }catch(error){
+    alert("Copy was blocked by your browser. Please select and copy the text manually.");
+  }
 }
 
 function calcPercent(){
@@ -419,6 +559,7 @@ function convertUnit(){
 function generateQR(){
   const text=$("qrText").value.trim();
   if(!text)return showResult("Please enter text or a URL.");
+  if(typeof QRCode==="undefined")return showResult("QR library did not load. Please refresh the page.");
   $("qrCanvas").innerHTML="";
   new QRCode($("qrCanvas"),{text,width:220,height:220,colorDark:"#000000",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});
 }
