@@ -473,8 +473,9 @@ async function generateAI(instruction,buttonText){
     const data=await response.json();
 
     if(!response.ok){
-      throw new Error(data.error || "The AI service could not process your request.");
-    }
+  const details = data.details || data.error || "Unknown AI error";
+  throw new Error(details);
+}
 
     let answer="";
     if(typeof data.result==="string"){
