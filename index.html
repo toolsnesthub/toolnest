@@ -5,12 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10131b">
-<meta name="description" content="ToolsNestHub offers free online calculators, PDF tools, image tools, QR codes and text utilities.">
-<title>ToolsNestHub – Free Online Tools, Calculators & PDF Tools</title>
+<meta name="description" content="ToolsNestHub offers free online calculators, PDF tools, image tools, QR codes, study tools and music discovery tools.">
+<title>ToolsNestHub – Free Online Tools, Calculators & Study Tools</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -84,11 +84,16 @@ h1{font-size:clamp(34px,6vw,57px);line-height:1.08;letter-spacing:-2px;margin:0}
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;
 }
 .tool-card{
-  border:1px solid var(--border);background:linear-gradient(145deg,rgba(32,38,56,.95),rgba(24,29,42,.95));
+  border:1px solid var(--border);
+  background:linear-gradient(145deg,rgba(32,38,56,.95),rgba(24,29,42,.95));
   border-radius:var(--radius);padding:20px;text-align:left;color:var(--text);
   transition:.2s;min-height:155px;
 }
-.tool-card:hover{transform:translateY(-4px);border-color:rgba(139,124,255,.6);box-shadow:0 12px 35px #0003}
+.tool-card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(139,124,255,.6);
+  box-shadow:0 12px 35px #0003;
+}
 .tool-icon{
   width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
   background:rgba(139,124,255,.15);font-size:21px;margin-bottom:15px;
@@ -110,12 +115,12 @@ footer{
 footer strong{color:#b9adff}
 .modal{
   display:none;position:fixed;inset:0;z-index:30;
-  background:rgba(0,0,0,.75);padding:18px;
+  background:rgba(0,0,0,.78);padding:18px;
   align-items:center;justify-content:center;
 }
 .modal.show{display:flex}
 .modal-box{
-  width:min(100%,570px);max-height:90vh;overflow:auto;
+  width:min(100%,600px);max-height:92vh;overflow:auto;
   background:#191e2b;border:1px solid var(--border);
   border-radius:22px;padding:23px;box-shadow:0 25px 90px #0009;
 }
@@ -148,12 +153,149 @@ label{font-size:12px;color:var(--muted);display:block;margin-top:12px}
 #qrCanvas{background:white;padding:12px;border-radius:12px;display:inline-block;margin-top:12px}
 #qrCanvas img{display:block}
 .hidden{display:none!important}
+
+/* AESTHETIC FLASHCARD DESIGN */
+.flash-wrap{
+  font-family:"DM Sans",Inter,sans-serif;
+  padding:2px 0 8px;
+}
+.flash-heading{text-align:center;margin-bottom:19px}
+.flash-heading .mini-label{
+  color:#b9aaff;font-size:10px;letter-spacing:2px;
+  text-transform:uppercase;font-weight:800;
+}
+.flash-heading h3{
+  font-size:23px;letter-spacing:-.8px;margin:7px 0 5px;
+}
+.flash-heading p{font-size:12px;color:var(--muted);margin:0}
+.flash-create{
+  padding:17px;border:1px solid rgba(180,164,255,.18);
+  background:linear-gradient(145deg,rgba(139,124,255,.09),rgba(94,139,255,.05));
+  border-radius:17px;margin-bottom:19px;
+}
+.flash-create-title{
+  font-size:13px;font-weight:800;margin-bottom:10px;color:#ded7ff;
+}
+.flash-input{
+  width:100%;display:block;padding:12px 13px;margin:8px 0;
+  border:1px solid rgba(255,255,255,.1);border-radius:11px;
+  background:#111622;color:white;outline:none;resize:vertical;
+  font:13px "DM Sans",sans-serif;
+}
+.flash-input:focus{border-color:#a99cff}
+.flash-add{
+  width:100%;border:0;border-radius:11px;padding:12px;
+  background:linear-gradient(110deg,#9c8cff,#719eff);
+  color:#fff;font-weight:800;font-size:13px;margin-top:5px;
+  transition:.2s;
+}
+.flash-add:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.flash-progress-top{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;color:#b6bdd0;margin-bottom:8px;
+}
+.flash-progress{
+  height:5px;background:#30364b;border-radius:20px;overflow:hidden;
+  margin-bottom:17px;
+}
+.flash-progress-fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,#aa9bff,#77b6ff);
+  border-radius:20px;transition:width .3s;
+}
+.flash-scene{
+  perspective:1000px;width:100%;height:220px;
+  cursor:pointer;margin-bottom:16px;
+}
+.flash-card{
+  position:relative;width:100%;height:100%;
+  transform-style:preserve-3d;
+  transition:transform .65s cubic-bezier(.2,.75,.25,1);
+}
+.flash-card.flipped{transform:rotateY(180deg)}
+.flash-face{
+  position:absolute;inset:0;backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;border-radius:21px;
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:25px;
+  overflow:hidden;
+}
+.flash-front{
+  background:
+    radial-gradient(circle at 12% 12%,rgba(255,255,255,.7),transparent 32%),
+    linear-gradient(135deg,#e7ddff,#d7e8ff 55%,#f1ddf5);
+  color:#30294c;
+  border:1px solid rgba(255,255,255,.6);
+  box-shadow:0 15px 38px rgba(111,104,177,.2);
+}
+.flash-back{
+  transform:rotateY(180deg);
+  background:
+    radial-gradient(circle at 90% 10%,rgba(255,255,255,.2),transparent 30%),
+    linear-gradient(135deg,#b9e8df,#d9f1e8 50%,#d9e3ff);
+  color:#21463f;
+  border:1px solid rgba(255,255,255,.4);
+  box-shadow:0 15px 38px rgba(100,160,150,.15);
+}
+.flash-card-tag{
+  font-size:10px;text-transform:uppercase;letter-spacing:2px;
+  font-weight:800;opacity:.65;margin-bottom:16px;
+}
+.flash-card-text{
+  font-size:clamp(17px,4vw,22px);font-weight:800;
+  line-height:1.45;overflow-wrap:anywhere;
+}
+.flash-card-hint{
+  font-size:10px;opacity:.6;margin-top:17px;letter-spacing:.5px;
+}
+.flash-decor{
+  position:absolute;width:100px;height:100px;border-radius:50%;
+  background:rgba(255,255,255,.18);right:-35px;bottom:-42px;
+}
+.flash-controls{
+  display:grid;grid-template-columns:1fr 1.3fr 1fr;
+  gap:8px;margin-bottom:12px;
+}
+.flash-control{
+  border:1px solid rgba(255,255,255,.1);
+  background:#252c40;color:#e9eaff;border-radius:12px;
+  padding:11px 7px;font-size:11px;font-weight:700;
+  transition:.2s;
+}
+.flash-control:hover{background:#353d59}
+.flash-flip{
+  border:0;background:linear-gradient(110deg,#8f7cff,#639bff);
+  color:white;border-radius:12px;padding:11px 7px;
+  font-size:11px;font-weight:800;
+}
+.flash-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;flex-wrap:wrap;
+}
+.flash-counter{font-size:11px;color:#aeb7cb}
+.flash-delete{
+  background:transparent;border:1px solid rgba(255,130,150,.3);
+  color:#ff9cab;border-radius:10px;padding:8px 12px;font-size:11px;
+}
+.flash-empty{
+  min-height:180px;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;
+  border:1px dashed rgba(180,164,255,.35);
+  border-radius:18px;padding:20px;color:#b9c1d4;
+}
+.flash-empty span{font-size:34px;margin-bottom:10px}
+.flash-empty strong{font-size:14px;color:#e9eaff}
+.flash-empty small{font-size:11px;margin-top:7px}
+.flash-note{font-size:10px;color:#8e99b1;line-height:1.6;margin-top:14px;text-align:center}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){
   .grid{grid-template-columns:1fr}
   .hero{padding-top:35px}
   .container{padding-left:15px;padding-right:15px}
   .tool-card{min-height:130px}
+  .modal{padding:10px}
+  .modal-box{padding:17px}
+  .flash-scene{height:205px}
 }
 </style>
 
@@ -191,6 +333,7 @@ label{font-size:12px;color:var(--muted);display:block;margin-top:12px}
       </div>
       <span id="count" class="hint"></span>
     </div>
+
     <div class="filters" id="filters">
       <button class="filter active" data-category="All">All tools</button>
       <button class="filter" data-category="Calculators">Calculators</button>
@@ -199,13 +342,16 @@ label{font-size:12px;color:var(--muted);display:block;margin-top:12px}
       <button class="filter" data-category="Text">Text tools</button>
       <button class="filter" data-category="Social">Social media</button>
       <button class="filter" data-category="Generators">Generators</button>
+      <button class="filter" data-category="Study Tools">Study tools</button>
+      <button class="filter" data-category="Music Tools">Music tools</button>
     </div>
+
     <div class="grid" id="toolGrid"></div>
   </section>
 
   <section class="about">
     <h2>About ToolsNestHub</h2>
-    <p>ToolsNestHub brings useful online calculators, PDF utilities, image tools, text tools and generators together in one convenient place. Our goal is to make everyday digital tasks easier. Crafted with care by <strong>Xyriss</strong>.</p>
+    <p>ToolsNestHub brings useful online calculators, PDF utilities, image tools, text tools, study tools and music discovery tools together in one convenient place. Our goal is to make everyday digital tasks easier. Crafted with care by <strong>Xyriss</strong>.</p>
   </section>
 </main>
 
@@ -237,7 +383,9 @@ const tools = [
   {id:"mergepdf",name:"PDF Merger",icon:"📚",category:"PDF",desc:"Combine multiple PDF files into one."},
   {id:"jpgpdf",name:"JPG to PDF Converter",icon:"📄",category:"PDF",desc:"Convert JPG and PNG images into PDF."},
   {id:"pdftoword",name:"PDF to Word Converter",icon:"📝",category:"PDF",desc:"Extract PDF text into an editable Word document."},
-  {id:"imagecompress",name:"Image Compressor",icon:"🌄",category:"Images",desc:"Reduce image file size in your browser."}
+  {id:"imagecompress",name:"Image Compressor",icon:"🌄",category:"Images",desc:"Reduce image file size in your browser."},
+  {id:"flashcards",name:"Flashcard Maker",icon:"🧠",category:"Study Tools",desc:"Create beautiful flashcards and study with flip cards."},
+  {id:"lyrics",name:"Lyrics Finder",icon:"🎵",category:"Music Tools",desc:"Find song lyrics using popular lyrics websites."}
 ];
 
 let currentCategory = "All";
@@ -250,7 +398,9 @@ function renderTools(){
     (currentCategory === "All" || t.category === currentCategory) &&
     (t.name.toLowerCase().includes(term) || t.desc.toLowerCase().includes(term))
   );
+
   $("count").textContent = shown.length + " tools";
+
   grid.innerHTML = shown.length ? shown.map(t => `
     <button class="tool-card" data-tool="${t.id}">
       <div class="tool-icon">${t.icon}</div>
@@ -262,6 +412,7 @@ function renderTools(){
 }
 
 $("search").addEventListener("input",renderTools);
+
 $("filters").addEventListener("click",e=>{
   const btn=e.target.closest("[data-category]");
   if(!btn)return;
@@ -269,102 +420,199 @@ $("filters").addEventListener("click",e=>{
   document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b===btn));
   renderTools();
 });
+
 grid.addEventListener("click",e=>{
   const card=e.target.closest("[data-tool]");
   if(card)openTool(card.dataset.tool);
 });
+
 $("closeModal").onclick=closeTool;
-$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeTool()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTool()});
+
+$("modal").addEventListener("click",e=>{
+  if(e.target===$("modal"))closeTool();
+});
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")closeTool();
+});
 
 function closeTool(){
   $("modal").classList.remove("show");
   $("toolBody").innerHTML="";
 }
+
 function openTool(id){
   const tool=tools.find(t=>t.id===id);
   if(!tool)return;
+
   $("modalTitle").textContent=tool.name;
   $("toolBody").innerHTML=toolMarkup(id);
   $("modal").classList.add("show");
+
   if(id==="qr")$("qrText").focus();
+  if(id==="flashcards")displayFlashcard();
 }
 
 function toolMarkup(id){
   switch(id){
+
     case "percent": return `
-      <label>What is the percentage?</label><input class="field" id="p1" type="number" placeholder="Example: 20">
-      <label>Of which number?</label><input class="field" id="p2" type="number" placeholder="Example: 500">
-      <button class="action" onclick="calcPercent()">Calculate</button><div class="result" id="result">Your answer will appear here.</div>`;
+      <label>What is the percentage?</label>
+      <input class="field" id="p1" type="number" placeholder="Example: 20">
+      <label>Of which number?</label>
+      <input class="field" id="p2" type="number" placeholder="Example: 500">
+      <button class="action" onclick="calcPercent()">Calculate</button>
+      <div class="result" id="result">Your answer will appear here.</div>`;
 
     case "age": return `
-      <label>Your date of birth</label><input class="field" id="birth" type="date">
-      <button class="action" onclick="calcAge()">Calculate age</button><div class="result" id="result">Your age will appear here.</div>`;
+      <label>Your date of birth</label>
+      <input class="field" id="birth" type="date">
+      <button class="action" onclick="calcAge()">Calculate age</button>
+      <div class="result" id="result">Your age will appear here.</div>`;
 
     case "words": return `
-      <label>Enter or paste your text</label><textarea class="field" id="wordText" rows="7" placeholder="Start typing..."></textarea>
+      <label>Enter or paste your text</label>
+      <textarea class="field" id="wordText" rows="7" placeholder="Start typing..."></textarea>
       <div class="result" id="wordResult">Words: 0 · Characters: 0 · Sentences: 0</div>`;
 
     case "date": return `
-      <label>Start date</label><input class="field" id="date1" type="date">
-      <label>End date</label><input class="field" id="date2" type="date">
-      <button class="action" onclick="calcDates()">Calculate difference</button><div class="result" id="result">The difference will appear here.</div>`;
+      <label>Start date</label>
+      <input class="field" id="date1" type="date">
+      <label>End date</label>
+      <input class="field" id="date2" type="date">
+      <button class="action" onclick="calcDates()">Calculate difference</button>
+      <div class="result" id="result">The difference will appear here.</div>`;
 
     case "units": return `
-      <label>Conversion type</label><select class="field" id="unitType"><option value="km">Kilometres to miles</option><option value="miles">Miles to kilometres</option><option value="kg">Kilograms to pounds</option><option value="lb">Pounds to kilograms</option><option value="c">Celsius to Fahrenheit</option><option value="f">Fahrenheit to Celsius</option></select>
-      <label>Value</label><input class="field" id="unitValue" type="number" placeholder="Enter a value">
-      <button class="action" onclick="convertUnit()">Convert</button><div class="result" id="result">Your conversion will appear here.</div>`;
+      <label>Conversion type</label>
+      <select class="field" id="unitType">
+        <option value="km">Kilometres to miles</option>
+        <option value="miles">Miles to kilometres</option>
+        <option value="kg">Kilograms to pounds</option>
+        <option value="lb">Pounds to kilograms</option>
+        <option value="c">Celsius to Fahrenheit</option>
+        <option value="f">Fahrenheit to Celsius</option>
+      </select>
+      <label>Value</label>
+      <input class="field" id="unitValue" type="number" placeholder="Enter a value">
+      <button class="action" onclick="convertUnit()">Convert</button>
+      <div class="result" id="result">Your conversion will appear here.</div>`;
 
     case "qr": return `
-      <label>Enter text or a website URL</label><input class="field" id="qrText" placeholder="https://example.com">
+      <label>Enter text or a website URL</label>
+      <input class="field" id="qrText" placeholder="https://example.com">
       <button class="action" onclick="generateQR()">Generate QR code</button>
       <button class="action secondary" onclick="downloadQR()">Download PNG</button>
-      <div class="result"><div id="qrCanvas"></div></div><p class="hint">Scan the black-and-white square with your phone camera.</p>`;
+      <div class="result"><div id="qrCanvas"></div></div>
+      <p class="hint">Scan the black-and-white square with your phone camera.</p>`;
 
     case "social": return `
-      <label>Paste a social media link</label><input class="field" id="socialUrl" placeholder="https://www.instagram.com/...">
+      <label>Paste a social media link</label>
+      <input class="field" id="socialUrl" placeholder="https://www.instagram.com/...">
       <button class="action" onclick="checkSocial()">Check link</button>
       <div class="result" id="result">Supported platforms: Instagram, Facebook, TikTok, Pinterest and YouTube.</div>
       <p class="hint">This tool identifies links. It does not download videos. Only download content you own or have permission to use.</p>`;
 
     case "imagepdf":
     case "jpgpdf": return `
-      <label>Select one or more images</label><input class="field file" id="imageFiles" type="file" accept="image/*" multiple>
+      <label>Select one or more images</label>
+      <input class="field file" id="imageFiles" type="file" accept="image/*" multiple>
       <button class="action" onclick="imagesToPDF()">Create PDF</button>
       <div class="result" id="result">Your images will be combined into a PDF.</div>
       <p class="hint">Choose JPG, PNG or other browser-supported image formats.</p>`;
 
     case "mergepdf": return `
-      <label>Select two or more PDF files</label><input class="field file" id="pdfFiles" type="file" accept="application/pdf,.pdf" multiple>
+      <label>Select two or more PDF files</label>
+      <input class="field file" id="pdfFiles" type="file" accept="application/pdf,.pdf" multiple>
       <button class="action" onclick="mergePDFs()">Merge PDFs</button>
       <div class="result" id="result">Select PDFs in the order you want them merged.</div>`;
 
     case "compresspdf": return `
-      <label>Select a PDF file</label><input class="field file" id="compressFile" type="file" accept="application/pdf,.pdf">
+      <label>Select a PDF file</label>
+      <input class="field file" id="compressFile" type="file" accept="application/pdf,.pdf">
       <button class="action" onclick="compressPDF()">Optimize PDF</button>
       <div class="result" id="result">This performs basic PDF re-saving. It may not reduce every file's size.</div>`;
 
     case "pdftoword": return `
-      <label>Select a PDF file</label><input class="field file" id="wordPDF" type="file" accept="application/pdf,.pdf">
+      <label>Select a PDF file</label>
+      <input class="field file" id="wordPDF" type="file" accept="application/pdf,.pdf">
       <button class="action" onclick="pdfToWord()">Convert text to Word</button>
       <div class="result" id="result">Extracts selectable text into a .docx file. Original page layout and images may not be preserved.</div>`;
 
     case "imagecompress": return `
-      <label>Select an image</label><input class="field file" id="imageCompressFile" type="file" accept="image/*">
-      <label>Image quality (lower means smaller)</label><input class="field" id="imageQuality" type="range" min="30" max="95" value="75">
+      <label>Select an image</label>
+      <input class="field file" id="imageCompressFile" type="file" accept="image/*">
+      <label>Image quality (lower means smaller)</label>
+      <input class="field" id="imageQuality" type="range" min="30" max="95" value="75">
       <button class="action" onclick="compressImage()">Compress image</button>
       <div class="result" id="result">Your compressed image will be downloaded as JPG.</div>`;
 
-    default:return `<p>Tool not found.</p>`;
+    case "flashcards": return `
+      <div class="flash-wrap">
+        <div class="flash-heading">
+          <div class="mini-label">✦ YOUR LITTLE STUDY SPACE ✦</div>
+          <h3>Study beautifully.</h3>
+          <p>Make a card, flip it, and learn something new.</p>
+        </div>
+
+        <div class="flash-create">
+          <div class="flash-create-title">✧ Create a new flashcard</div>
+          <label for="flashQuestion">Question / Front</label>
+          <textarea class="flash-input" id="flashQuestion" rows="2" placeholder="What do you want to remember?"></textarea>
+          <label for="flashAnswer">Answer / Back</label>
+          <textarea class="flash-input" id="flashAnswer" rows="2" placeholder="Write the answer here..."></textarea>
+          <button class="flash-add" onclick="addFlashcard()">＋ Add to my deck</button>
+        </div>
+
+        <div id="flashStudy">
+          <div class="flash-progress-top">
+            <span>YOUR STUDY PROGRESS</span>
+            <span id="flashProgressText">0 / 0</span>
+          </div>
+          <div class="flash-progress">
+            <div class="flash-progress-fill" id="flashProgressFill"></div>
+          </div>
+
+          <div class="flash-empty">
+            <span>🌷</span>
+            <strong>Your study deck is waiting.</strong>
+            <small>Add your first question and answer above.</small>
+          </div>
+        </div>
+
+        <div class="flash-note">✦ Your cards are saved in this browser using local storage.</div>
+      </div>`;
+
+    case "lyrics": return `
+      <div style="text-align:center;margin-bottom:18px">
+        <div style="font-size:35px">🎧</div>
+        <h3 style="margin:8px 0;color:#e9e5ff">Find your song.</h3>
+        <p class="hint">Search for lyrics by song title or artist.</p>
+      </div>
+      <label>Song title</label>
+      <input class="field" id="lyricsSong" placeholder="Example: Perfect">
+      <label>Artist name (optional)</label>
+      <input class="field" id="lyricsArtist" placeholder="Example: Ed Sheeran">
+      <button class="action" onclick="findLyrics('google')">Search lyrics</button>
+      <button class="action secondary" onclick="findLyrics('genius')">Search on Genius</button>
+      <div class="result">Your search will open in a new tab. Lyrics availability depends on the external website.</div>
+      <p class="hint">ToolsNestHub does not host or reproduce copyrighted song lyrics.</p>`;
+
+    default:
+      return `<p>Tool not found.</p>`;
   }
 }
 
-function showResult(message){$("result").textContent=message}
+function showResult(message){
+  $("result").textContent=message;
+}
 
 function downloadBlob(blob,name){
   const url=URL.createObjectURL(blob);
   const a=document.createElement("a");
-  a.href=url;a.download=name;a.click();
+  a.href=url;
+  a.download=name;
+  a.click();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 
@@ -381,28 +629,49 @@ function loadImage(file){
   return new Promise((resolve,reject)=>{
     const url=URL.createObjectURL(file);
     const img=new Image();
-    img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};
-    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("Could not open image."))};
+    img.onload=()=>{
+      URL.revokeObjectURL(url);
+      resolve(img);
+    };
+    img.onerror=()=>{
+      URL.revokeObjectURL(url);
+      reject(new Error("Could not open image."));
+    };
     img.src=url;
   });
 }
 
 function calcPercent(){
-  const a=Number($("p1").value),b=Number($("p2").value);
-  if($("p1").value===""||$("p2").value==="")return showResult("Please enter both numbers.");
+  const a=Number($("p1").value);
+  const b=Number($("p2").value);
+  if($("p1").value===""||$("p2").value==="")
+    return showResult("Please enter both numbers.");
   showResult(`${a}% of ${b} = ${(a/100*b).toLocaleString(undefined,{maximumFractionDigits:6})}`);
 }
 
 function calcAge(){
   const value=$("birth").value;
   if(!value)return showResult("Please select your date of birth.");
-  const birth=new Date(value+"T00:00:00"),today=new Date();
+
+  const birth=new Date(value+"T00:00:00");
+  const today=new Date();
+
   if(birth>today)return showResult("Date of birth cannot be in the future.");
+
   let years=today.getFullYear()-birth.getFullYear();
   let months=today.getMonth()-birth.getMonth();
   let days=today.getDate()-birth.getDate();
-  if(days<0){months--;days+=new Date(today.getFullYear(),today.getMonth(),0).getDate()}
-  if(months<0){years--;months+=12}
+
+  if(days<0){
+    months--;
+    days+=new Date(today.getFullYear(),today.getMonth(),0).getDate();
+  }
+
+  if(months<0){
+    years--;
+    months+=12;
+  }
+
   showResult(`You are ${years} years, ${months} months and ${days} days old.`);
 }
 
@@ -417,31 +686,54 @@ $("toolBody").addEventListener("input",e=>{
 });
 
 function calcDates(){
-  if(!$("date1").value||!$("date2").value)return showResult("Please select both dates.");
+  if(!$("date1").value||!$("date2").value)
+    return showResult("Please select both dates.");
+
   const a=new Date($("date1").value+"T00:00:00");
   const b=new Date($("date2").value+"T00:00:00");
   const days=Math.round(Math.abs(b-a)/86400000);
+
   showResult(`Difference: ${days.toLocaleString()} days.`);
 }
 
 function convertUnit(){
-  const value=Number($("unitValue").value),type=$("unitType").value;
-  if($("unitValue").value==="")return showResult("Please enter a value.");
+  const value=Number($("unitValue").value);
+  const type=$("unitType").value;
+
+  if($("unitValue").value==="")
+    return showResult("Please enter a value.");
+
   const conversions={
-    km:[value*.621371,"miles"],miles:[value/.621371,"kilometres"],
-    kg:[value*2.20462,"pounds"],lb:[value/2.20462,"kilograms"],
-    c:[value*9/5+32,"°F"],f:[(value-32)*5/9,"°C"]
+    km:[value*.621371,"miles"],
+    miles:[value/.621371,"kilometres"],
+    kg:[value*2.20462,"pounds"],
+    lb:[value/2.20462,"kilograms"],
+    c:[value*9/5+32,"°F"],
+    f:[(value-32)*5/9,"°C"]
   };
+
   const [answer,label]=conversions[type];
   showResult(`${value} = ${answer.toLocaleString(undefined,{maximumFractionDigits:5})} ${label}`);
 }
 
 function generateQR(){
   const text=$("qrText").value.trim();
+
   if(!text)return showResult("Please enter text or a URL.");
-  if(typeof QRCode==="undefined")return showResult("QR library did not load. Please refresh the page.");
+
+  if(typeof QRCode==="undefined")
+    return showResult("QR library did not load. Please refresh the page.");
+
   $("qrCanvas").innerHTML="";
-  new QRCode($("qrCanvas"),{text,width:220,height:220,colorDark:"#000000",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});
+
+  new QRCode($("qrCanvas"),{
+    text,
+    width:220,
+    height:220,
+    colorDark:"#000000",
+    colorLight:"#ffffff",
+    correctLevel:QRCode.CorrectLevel.H
+  });
 }
 
 function downloadQR(){
@@ -449,9 +741,12 @@ function downloadQR(){
   const img=holder.querySelector("img");
   const canvas=holder.querySelector("canvas");
   let url="";
+
   if(canvas)url=canvas.toDataURL("image/png");
   else if(img)url=img.src;
+
   if(!url)return alert("Generate a QR code first.");
+
   const a=document.createElement("a");
   a.href=url;
   a.download="ToolsNestHub-QR.png";
@@ -460,15 +755,28 @@ function downloadQR(){
 
 function checkSocial(){
   const raw=$("socialUrl").value.trim();
+
   try{
     const host=new URL(raw).hostname.toLowerCase().replace(/^www\./,"");
+
     const platforms={
-      "instagram.com":"Instagram","facebook.com":"Facebook","fb.watch":"Facebook",
-      "tiktok.com":"TikTok","pinterest.com":"Pinterest","pin.it":"Pinterest",
-      "youtube.com":"YouTube","youtu.be":"YouTube"
+      "instagram.com":"Instagram",
+      "facebook.com":"Facebook",
+      "fb.watch":"Facebook",
+      "tiktok.com":"TikTok",
+      "pinterest.com":"Pinterest",
+      "pin.it":"Pinterest",
+      "youtube.com":"YouTube",
+      "youtu.be":"YouTube"
     };
-    const match=Object.entries(platforms).find(([domain])=>host===domain||host.endsWith("."+domain));
-    showResult(match?`Platform detected: ${match[1]}`:"This does not look like a supported social media link.");
+
+    const match=Object.entries(platforms).find(([domain])=>
+      host===domain||host.endsWith("."+domain)
+    );
+
+    showResult(match
+      ?`Platform detected: ${match[1]}`
+      :"This does not look like a supported social media link.");
   }catch(e){
     showResult("Please enter a valid link beginning with https://");
   }
@@ -476,24 +784,38 @@ function checkSocial(){
 
 async function imagesToPDF(){
   const files=[...$("imageFiles").files];
-  if(!files.length)return showResult("Please select at least one image.");
+
+  if(!files.length)
+    return showResult("Please select at least one image.");
+
   try{
     showResult("Creating your PDF...");
+
     const {jsPDF}=window.jspdf;
     const pdf=new jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
+
     for(let i=0;i<files.length;i++){
       const img=await loadImage(files[i]);
       const canvas=document.createElement("canvas");
+
       canvas.width=img.naturalWidth;
       canvas.height=img.naturalHeight;
       canvas.getContext("2d").drawImage(img,0,0);
+
       const data=canvas.toDataURL("image/jpeg",.92);
+
       if(i>0)pdf.addPage();
+
       const pageW=210,pageH=297,margin=10;
-      const scale=Math.min((pageW-margin*2)/img.width,(pageH-margin*2)/img.height);
+      const scale=Math.min(
+        (pageW-margin*2)/img.width,
+        (pageH-margin*2)/img.height
+      );
+
       const w=img.width*scale,h=img.height*scale;
       pdf.addImage(data,"JPEG",(pageW-w)/2,(pageH-h)/2,w,h);
     }
+
     pdf.save("ToolsNestHub-Images.pdf");
     showResult("Your PDF has been created and downloaded.");
   }catch(e){
@@ -503,17 +825,28 @@ async function imagesToPDF(){
 
 async function mergePDFs(){
   const files=[...$("pdfFiles").files];
-  if(files.length<2)return showResult("Please select at least two PDF files.");
+
+  if(files.length<2)
+    return showResult("Please select at least two PDF files.");
+
   try{
     showResult("Merging PDFs...");
+
     const merged=await PDFLib.PDFDocument.create();
+
     for(const file of files){
       const source=await PDFLib.PDFDocument.load(await readFile(file));
       const pages=await merged.copyPages(source,source.getPageIndices());
       pages.forEach(page=>merged.addPage(page));
     }
+
     const bytes=await merged.save();
-    downloadBlob(new Blob([bytes],{type:"application/pdf"}),"ToolsNestHub-Merged.pdf");
+
+    downloadBlob(
+      new Blob([bytes],{type:"application/pdf"}),
+      "ToolsNestHub-Merged.pdf"
+    );
+
     showResult("Your merged PDF has been downloaded.");
   }catch(e){
     showResult("Could not merge PDFs. Check that the files are valid and not password-protected.");
@@ -522,13 +855,23 @@ async function mergePDFs(){
 
 async function compressPDF(){
   const file=$("compressFile").files[0];
+
   if(!file)return showResult("Please select a PDF file.");
+
   try{
     showResult("Optimizing PDF...");
+
     const pdf=await PDFLib.PDFDocument.load(await readFile(file));
     const bytes=await pdf.save({useObjectStreams:true});
-    downloadBlob(new Blob([bytes],{type:"application/pdf"}),"ToolsNestHub-Optimized.pdf");
-    const before=(file.size/1024).toFixed(1),after=(bytes.length/1024).toFixed(1);
+
+    downloadBlob(
+      new Blob([bytes],{type:"application/pdf"}),
+      "ToolsNestHub-Optimized.pdf"
+    );
+
+    const before=(file.size/1024).toFixed(1);
+    const after=(bytes.length/1024).toFixed(1);
+
     showResult(`Original: ${before} KB. New file: ${after} KB. Basic optimization completed; some PDFs may not become smaller.`);
   }catch(e){
     showResult("Could not process this PDF. It may be damaged or password-protected.");
@@ -537,23 +880,42 @@ async function compressPDF(){
 
 async function pdfToWord(){
   const file=$("wordPDF").files[0];
+
   if(!file)return showResult("Please select a PDF file.");
+
   try{
     showResult("Extracting text from PDF...");
-    pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc=
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
     const data=new Uint8Array(await readFile(file));
     const pdf=await pdfjsLib.getDocument({data}).promise;
     const paragraphs=[];
+
     for(let i=1;i<=pdf.numPages;i++){
       const page=await pdf.getPage(i);
       const content=await page.getTextContent();
       const text=content.items.map(item=>item.str).join(" ");
-      paragraphs.push(new docx.Paragraph({text:`Page ${i}`,heading:docx.HeadingLevel.HEADING_2}));
-      paragraphs.push(new docx.Paragraph({text:text||"[No selectable text on this page]"}));
+
+      paragraphs.push(new docx.Paragraph({
+        text:`Page ${i}`,
+        heading:docx.HeadingLevel.HEADING_2
+      }));
+
+      paragraphs.push(new docx.Paragraph({
+        text:text||"[No selectable text on this page]"
+      }));
     }
-    const doc=new docx.Document({sections:[{children:paragraphs}]});
+
+    const doc=new docx.Document({
+      sections:[{children:paragraphs}]
+    });
+
     const blob=await docx.Packer.toBlob(doc);
+
     downloadBlob(blob,"ToolsNestHub-Converted.docx");
+
     showResult("Your editable Word document has been downloaded. Text is extracted; original formatting may differ.");
   }catch(e){
     showResult("Could not convert this PDF. It may be scanned, damaged or password-protected.");
@@ -562,22 +924,211 @@ async function pdfToWord(){
 
 async function compressImage(){
   const file=$("imageCompressFile").files[0];
+
   if(!file)return showResult("Please select an image.");
+
   try{
     const img=await loadImage(file);
     const canvas=document.createElement("canvas");
+
     canvas.width=img.naturalWidth;
     canvas.height=img.naturalHeight;
     canvas.getContext("2d").drawImage(img,0,0);
+
     const quality=Number($("imageQuality").value)/100;
+
     canvas.toBlob(blob=>{
       if(!blob)return showResult("Could not compress this image.");
+
       downloadBlob(blob,"ToolsNestHub-Compressed.jpg");
+
       showResult(`Original size: ${(file.size/1024).toFixed(1)} KB. Compressed size: ${(blob.size/1024).toFixed(1)} KB.`);
     },"image/jpeg",quality);
   }catch(e){
     showResult("Could not compress this image.");
   }
+}
+
+/* AESTHETIC FLASHCARD MAKER */
+
+let flashcards=[];
+
+try{
+  const stored=localStorage.getItem("tnh_flashcards");
+  flashcards=stored?JSON.parse(stored):[];
+  if(!Array.isArray(flashcards))flashcards=[];
+}catch(e){
+  flashcards=[];
+}
+
+let flashIndex=0;
+let flashFlipped=false;
+
+function saveFlashcards(){
+  try{
+    localStorage.setItem("tnh_flashcards",JSON.stringify(flashcards));
+    return true;
+  }catch(e){
+    alert("Your browser storage is full. Some cards may not be saved.");
+    return false;
+  }
+}
+
+function addFlashcard(){
+  const question=$("flashQuestion").value.trim();
+  const answer=$("flashAnswer").value.trim();
+
+  if(!question||!answer){
+    alert("Please enter both a question and an answer.");
+    return;
+  }
+
+  flashcards.push({question,answer});
+  saveFlashcards();
+
+  $("flashQuestion").value="";
+  $("flashAnswer").value="";
+
+  flashIndex=flashcards.length-1;
+  flashFlipped=false;
+
+  displayFlashcard();
+}
+
+function displayFlashcard(){
+  const study=$("flashStudy");
+  if(!study)return;
+
+  const total=flashcards.length;
+  const progressText=$("flashProgressText");
+  const progressFill=$("flashProgressFill");
+
+  if(!total){
+    study.innerHTML=`
+      <div class="flash-progress-top">
+        <span>YOUR STUDY PROGRESS</span>
+        <span id="flashProgressText">0 / 0</span>
+      </div>
+      <div class="flash-progress">
+        <div class="flash-progress-fill" id="flashProgressFill"></div>
+      </div>
+      <div class="flash-empty">
+        <span>🌷</span>
+        <strong>Your study deck is waiting.</strong>
+        <small>Add your first question and answer above.</small>
+      </div>`;
+    return;
+  }
+
+  if(flashIndex>=total)flashIndex=total-1;
+
+  const card=flashcards[flashIndex];
+  const progress=((flashIndex+1)/total)*100;
+
+  study.innerHTML=`
+    <div class="flash-progress-top">
+      <span>YOUR STUDY PROGRESS</span>
+      <span id="flashProgressText">${flashIndex+1} / ${total}</span>
+    </div>
+    <div class="flash-progress">
+      <div class="flash-progress-fill" id="flashProgressFill" style="width:${progress}%"></div>
+    </div>
+
+    <div class="flash-scene" onclick="flipFlashcard()" role="button" tabindex="0" aria-label="Flip flashcard">
+      <div class="flash-card ${flashFlipped?"flipped":""}" id="flashCard">
+        <div class="flash-face flash-front">
+          <div class="flash-decor"></div>
+          <div class="flash-card-tag">✧ QUESTION ✧</div>
+          <div class="flash-card-text" id="flashFrontText"></div>
+          <div class="flash-card-hint">TAP THE CARD TO REVEAL THE ANSWER</div>
+        </div>
+        <div class="flash-face flash-back">
+          <div class="flash-decor"></div>
+          <div class="flash-card-tag">✦ ANSWER ✦</div>
+          <div class="flash-card-text" id="flashBackText"></div>
+          <div class="flash-card-hint">YOU'RE LEARNING SOMETHING NEW</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flash-controls">
+      <button class="flash-control" onclick="previousFlashcard()">← Previous</button>
+      <button class="flash-flip" onclick="flipFlashcard()">↻ Flip card</button>
+      <button class="flash-control" onclick="nextFlashcard()">Next →</button>
+    </div>
+
+    <div class="flash-bottom">
+      <span class="flash-counter">✧ Card ${flashIndex+1} of ${total}</span>
+      <button class="flash-delete" onclick="deleteFlashcard()">Delete this card</button>
+    </div>`;
+
+  $("flashFrontText").textContent=card.question;
+  $("flashBackText").textContent=card.answer;
+}
+
+function flipFlashcard(){
+  if(!flashcards.length)return;
+
+  flashFlipped=!flashFlipped;
+
+  const card=$("flashCard");
+  if(card)card.classList.toggle("flipped",flashFlipped);
+}
+
+function nextFlashcard(){
+  if(!flashcards.length)return;
+
+  flashIndex=(flashIndex+1)%flashcards.length;
+  flashFlipped=false;
+  displayFlashcard();
+}
+
+function previousFlashcard(){
+  if(!flashcards.length)return;
+
+  flashIndex=(flashIndex-1+flashcards.length)%flashcards.length;
+  flashFlipped=false;
+  displayFlashcard();
+}
+
+function deleteFlashcard(){
+  if(!flashcards.length)return;
+
+  if(!confirm("Are you sure you want to delete this flashcard?"))
+    return;
+
+  flashcards.splice(flashIndex,1);
+
+  if(flashIndex>=flashcards.length)
+    flashIndex=Math.max(0,flashcards.length-1);
+
+  flashFlipped=false;
+  saveFlashcards();
+  displayFlashcard();
+}
+
+/* LYRICS FINDER */
+
+function findLyrics(provider){
+  const song=$("lyricsSong").value.trim();
+  const artist=$("lyricsArtist").value.trim();
+
+  if(!song){
+    alert("Please enter a song title.");
+    return;
+  }
+
+  const query=[song,artist].filter(Boolean).join(" ");
+
+  let url;
+
+  if(provider==="genius"){
+    url="https://genius.com/search?q="+encodeURIComponent(query);
+  }else{
+    url="https://www.google.com/search?q="+encodeURIComponent(query+" lyrics");
+  }
+
+  window.open(url,"_blank","noopener,noreferrer");
 }
 
 renderTools();
