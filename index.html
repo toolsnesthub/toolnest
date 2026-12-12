@@ -2,213 +2,1445 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090514">
-<meta name="description" content="ToolsNestHub — free online calculators, PDF tools, image tools, study tools and productivity tools.">
-<title>ToolsNestHub — Work Smarter, Not Harder</title>
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10101d">
+<meta name="description" content="ToolsNestHub offers free online calculators, PDF tools, image tools, study tools and productivity tools.">
+<title>ToolsNestHub – Free Online Tools</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.umd.js"></script>
+
 <style>
-:root{--bg:#090514;--panel:#151027;--panel2:#20163b;--text:#f8f5ff;--muted:#aaa0c2;--purple:#963cff;--violet:#6825e8;--blue:#527cff;--border:rgba(190,151,255,.18);--glow:0 0 35px #7b2cff28}
+:root{
+  --bg:#090914;
+  --bg2:#10101e;
+  --panel:#151528;
+  --panel2:#1b1b32;
+  --purple:#9b6cff;
+  --purple2:#713dff;
+  --blue:#65a5ff;
+  --pink:#e17bff;
+  --text:#f6f3ff;
+  --muted:#a6a2bd;
+  --border:rgba(180,150,255,.15);
+  --glow:0 0 35px rgba(130,75,255,.16);
+  --radius:22px;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 75% 0%,#261052 0,transparent 35%),radial-gradient(ellipse at 5% 55%,#180b36 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter, sans-serif;min-height:100vh}
-button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
-header{position:sticky;top:0;z-index:10;background:#0b0618eF;backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
-.nav{max-width:1250px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{display:flex;align-items:center;gap:12px}.brand-icon{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#b35aff,#5920e7);font-size:24px;box-shadow:0 0 24px #8c37ff77}
-.logo{font-weight:800;font-size:21px;letter-spacing:-.7px}.logo span{color:#b56aff}.creator{font-size:10px;color:var(--muted);margin-top:3px}
-.navlinks{display:flex;gap:25px;align-items:center;color:#c9bfdf;font-size:13px}.navlinks a:hover{color:#c18aff}
-.nav-creator{padding:10px 15px;border-radius:25px;background:#40118a;border:1px solid #9d57ff;color:white;font-size:11px}
-.container{max-width:1250px;margin:auto;padding:0 24px 65px}
-.hero{min-height:410px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:20px;padding:65px 15px 35px}
-.eyebrow{display:inline-flex;padding:8px 14px;border:1px solid #a66aff44;border-radius:30px;background:#6e2bd22c;color:#e1caff;font-size:11px;font-weight:700;margin-bottom:20px}
-h1{font-size:clamp(40px,5.5vw,68px);line-height:1.02;letter-spacing:-3px;margin:0}
-.gradient{background:linear-gradient(95deg,#c48bff,#8d43ff 50%,#70a4ff);background-clip:text;-webkit-background-clip:text;color:transparent}
-.hero p{max-width:480px;color:#b9afce;font-size:14px;line-height:1.8;margin:20px 0 24px}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.primary,.secondary{border:0;border-radius:30px;padding:13px 20px;font-weight:700;font-size:12px;color:white;background:linear-gradient(100deg,#a13fff,#6724e8);box-shadow:0 8px 25px #802cff55}.secondary{background:#17102b;border:1px solid #9d63e966;box-shadow:none}
-.hero-art{min-height:280px;display:grid;place-items:center;position:relative;overflow:hidden}
-.laptop{width:min(90%,440px);height:230px;border:3px solid #8850d8;border-radius:19px;background:linear-gradient(145deg,#291451,#0c0920);transform:perspective(700px) rotateY(-9deg) rotateX(4deg);box-shadow:0 25px 70px #7c25ff55,inset 0 0 40px #8c3dff22;display:grid;place-items:center;position:relative}
-.laptop:after{content:"";position:absolute;bottom:-18px;left:-7%;width:114%;height:18px;border-radius:4px 4px 18px 18px;background:linear-gradient(90deg,#35204f,#a46aff,#302044)}
-.laptop-mark{font-size:78px;color:#b86aff;text-shadow:0 0 35px #a63cff}
-.float-icon{position:absolute;font-size:38px;padding:13px;border:1px solid #b77aff66;border-radius:17px;background:#28134f;box-shadow:0 0 25px #8c39ff55;animation:float 4s ease-in-out infinite}
-.float-icon.one{top:10%;left:8%}.float-icon.two{right:7%;top:20%;animation-delay:1s}.float-icon.three{bottom:7%;left:19%;animation-delay:2s}
+body{
+  margin:0;
+  font-family:'DM Sans',sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 15% 0%,rgba(112,59,255,.14),transparent 35%),
+    radial-gradient(ellipse at 90% 25%,rgba(87,89,255,.09),transparent 32%),
+    var(--bg);
+  min-height:100vh;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.container{width:min(1160px,92%);margin:auto}
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(9,9,20,.82);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  min-height:76px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
+}
+.logo{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:800;letter-spacing:-.7px}
+.logo-icon{
+  width:39px;height:39px;border-radius:13px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#a46aff,#6638ff);
+  box-shadow:0 0 25px #824dff55;font-size:21px;
+}
+.logo span{color:#b58aff}
+.nav-links{display:flex;align-items:center;gap:25px;color:var(--muted);font-size:14px}
+.nav-links a:hover{color:white}
+.nav-cta,.primary-btn{
+  border:0;color:white;font-weight:700;
+  background:linear-gradient(110deg,#8e54ff,#663cff);
+  border-radius:13px;padding:12px 18px;
+  box-shadow:0 7px 24px #7442ff38;
+}
+.nav-cta:hover,.primary-btn:hover{filter:brightness(1.13);transform:translateY(-1px)}
+.hero{padding:76px 0 48px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid #a477ff45;background:#8b5aff14;
+  color:#c8aaff;border-radius:99px;padding:8px 13px;
+  font-size:12px;font-weight:700;letter-spacing:.5px;
+}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.04;letter-spacing:-2.8px;margin:22px 0}
+.gradient-text{
+  background:linear-gradient(100deg,#c5a5ff,#8e67ff 50%,#6bbaff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{font-size:17px;color:var(--muted);line-height:1.8;max-width:570px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.secondary-btn{
+  padding:12px 18px;border-radius:13px;
+  background:#ffffff09;border:1px solid var(--border);
+  color:#eee9ff;font-weight:700;
+}
+.hero-art{
+  min-height:340px;position:relative;display:grid;place-items:center;
+}
+.orb{
+  position:absolute;width:290px;height:290px;border-radius:50%;
+  background:radial-gradient(circle,#884cff55,transparent 68%);
+  filter:blur(15px);
+}
+.laptop{
+  position:relative;width:min(390px,100%);padding:13px;
+  border:1px solid #bba0ff55;border-radius:19px;
+  background:linear-gradient(145deg,#27223e,#111120);
+  box-shadow:0 25px 70px #0009,0 0 45px #8b52ff2b;
+  transform:rotate(-4deg);
+}
+.laptop-screen{
+  height:225px;border-radius:10px;padding:18px;
+  background:linear-gradient(145deg,#17152c,#0c0d19);
+  border:1px solid #ffffff12;
+}
+.screen-top{display:flex;gap:5px;margin-bottom:20px}
+.screen-top i{width:7px;height:7px;border-radius:50%;background:#a27aff}
+.screen-card{
+  padding:14px;border-radius:12px;background:#ffffff09;
+  border:1px solid #ffffff10;margin-bottom:10px;
+}
+.screen-line{height:7px;border-radius:10px;background:#8f6bff55;margin:7px 0;width:75%}
+.screen-line.short{width:43%}
+.screen-tools{display:flex;gap:8px;margin-top:15px}
+.screen-tools i{height:37px;flex:1;border-radius:9px;background:linear-gradient(135deg,#8854ff55,#478dff25)}
+.laptop-base{
+  height:12px;margin:0 -24px;border-radius:0 0 16px 16px;
+  background:linear-gradient(90deg,#4b4562,#b0a3d3,#48415e);
+}
+.float-icon{
+  position:absolute;width:55px;height:55px;border-radius:17px;
+  display:grid;place-items:center;font-size:25px;
+  background:#201b37;border:1px solid #b58aff55;
+  box-shadow:var(--glow);animation:float 4s ease-in-out infinite;
+}
+.float-icon.one{top:30px;left:5px}
+.float-icon.two{right:0;top:80px;animation-delay:1s}
+.float-icon.three{bottom:12px;left:35px;animation-delay:2s}
 @keyframes float{50%{transform:translateY(-12px) rotate(5deg)}}
-.search-wrap{max-width:790px;margin:0 auto 18px;display:flex;gap:8px;padding:7px 8px 7px 18px;background:#17102d;border:1px solid #9860d866;border-radius:35px;box-shadow:var(--glow)}
-.search{width:100%;border:0;background:transparent;color:white;outline:none;padding:9px;font-size:13px}.search-wrap button{border:0;border-radius:50%;width:42px;height:42px;color:white;background:linear-gradient(135deg,#a341ff,#6322e5);font-size:20px}
-.filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:15px 0 42px}
-.filter{padding:10px 16px;border:1px solid var(--border);border-radius:30px;background:#17102b;color:#c5b8df;font-size:11px}
-.filter.active,.filter:hover{background:linear-gradient(100deg,#8731e9,#5521c5);border-color:#b77aff;color:white}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:35px 0 17px}
-.section-head h2{font-size:21px;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}
-.section-head h2:before{content:"";display:inline-block;width:4px;height:25px;border-radius:5px;background:#a84cff;margin-right:12px;vertical-align:middle}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.tool-card{position:relative;text-align:left;color:white;min-height:165px;padding:20px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(135deg,#261345,#17102c 68%,#20113d);overflow:hidden;transition:.25s}
-.tool-card:after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;right:-55px;bottom:-75px;background:#8d35ff44;filter:blur(15px)}
-.tool-card:hover{transform:translateY(-5px);border-color:#a76aff;box-shadow:0 15px 40px #0007,var(--glow)}
-.tool-icon{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;font-size:23px;background:linear-gradient(135deg,#7931c9,#34206b);margin-bottom:14px;box-shadow:0 5px 18px #822bff44}
-.tool-card h3{font-size:14px;margin:0 0 7px}.tool-card p{font-size:11px;line-height:1.6;color:#b7adca;margin:0}.tool-card small{display:block;color:#c18aff;font-size:10px;margin-top:13px}
-.top-picks{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.pick{padding:20px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(125deg,#311354,#17102e 70%,#20265b);display:flex;gap:15px;align-items:center;min-height:145px}
-.pick .emoji{font-size:42px}.pick h3{font-size:13px;margin:0 0 7px}.pick p{font-size:10px;color:#c1b5d4;line-height:1.5;margin:0 0 10px}.pick button{border:0;border-radius:20px;padding:8px 13px;background:linear-gradient(100deg,#a341ff,#6526dc);color:white;font-size:10px;font-weight:700}
-.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.category{padding:18px 10px;border:1px solid var(--border);border-radius:16px;background:#1b1234;text-align:center;color:white;font-size:11px;font-weight:700}.category span{display:block;font-size:25px;margin-bottom:8px}.category:hover{border-color:#a66aff;background:#30145a}
-.about{margin-top:55px;padding:27px;border:1px solid var(--border);border-radius:20px;background:#17102c}.about h2{font-size:19px;margin:0 0 10px}.about p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
-footer{border-top:1px solid var(--border);padding:24px;text-align:center;color:#9c91b4;font-size:11px}footer strong{color:#d4a9ff}
-.modal{display:none;position:fixed;inset:0;z-index:30;background:#05020cdd;backdrop-filter:blur(8px);padding:15px;align-items:center;justify-content:center}.modal.show{display:flex}
-.modal-box{width:min(100%,680px);max-height:93vh;overflow:auto;background:#160e29;border:1px solid #a05bff55;border-radius:23px;padding:23px;box-shadow:0 25px 90px #000c}
-.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-top h2{font-size:19px;margin:0}.close{width:35px;height:35px;border:1px solid var(--border);border-radius:11px;background:#281a43;color:white;font-size:20px}
-.field{display:block;width:100%;padding:13px 14px;margin:8px 0 14px;border:1px solid var(--border);border-radius:12px;background:#0e091a;color:white;outline:none}.field:focus{border-color:#a85bff}
-label{display:block;color:#bcb0d0;font-size:11px;margin-top:12px}
-.action{border:0;border-radius:11px;padding:12px 17px;margin:5px 5px 5px 0;background:linear-gradient(100deg,#a341ff,#6424dc);color:white;font-size:12px;font-weight:700}.action.secondary{background:#302044;border:1px solid var(--border)}
-.result{padding:14px;margin-top:13px;border:1px solid var(--border);border-radius:12px;background:#0e091a;color:#e1d8ef;font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
-.hint{font-size:10px;color:#a99cbd;line-height:1.7;margin-top:10px}.file{font-size:11px}#qrCanvas{background:white;padding:12px;border-radius:12px;display:inline-block;margin-top:12px}
-.hidden{display:none!important}.progress{height:8px;background:#302044;border-radius:10px;overflow:hidden}.progress>span{height:100%;display:block;background:linear-gradient(90deg,#a341ff,#70a4ff);width:0}
-.flash-wrap{font-family:"DM Sans",sans-serif}.flash-heading{text-align:center;margin-bottom:18px}.flash-heading h3{font-size:23px;margin:7px}.flash-heading p{font-size:11px;color:var(--muted)}
-.flash-create{padding:15px;border:1px solid var(--border);border-radius:16px;background:#21143a;margin-bottom:17px}.flash-input{width:100%;padding:11px;border:1px solid var(--border);border-radius:10px;background:#100a1d;color:white;margin:7px 0}
-.flash-scene{height:205px;perspective:900px;margin:15px 0;cursor:pointer}.flash-card{height:100%;position:relative;transform-style:preserve-3d;transition:transform .6s}.flash-card.flipped{transform:rotateY(180deg)}
-.flash-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px;border-radius:20px;backface-visibility:hidden;color:#30294c;background:linear-gradient(135deg,#e8ddff,#d7e8ff)}.flash-back{transform:rotateY(180deg);background:linear-gradient(135deg,#b9e8df,#d9e3ff);color:#21463f}.flash-face strong{font-size:20px}.flash-controls{display:flex;gap:8px}.flash-controls button{flex:1}
-.timer-ring{width:220px;height:220px;border:9px solid #3b205f;border-top-color:#b65aff;border-right-color:#8442ed;border-radius:50%;display:grid;place-items:center;margin:20px auto;box-shadow:0 0 35px #913cff44}.timer-time{font-size:42px;font-weight:800;letter-spacing:-2px}.timer-sub{text-align:center;color:var(--muted);font-size:11px}
-.note-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.summary-card{background:#21143a;border:1px solid var(--border);padding:14px;border-radius:13px}.summary-card h4{margin:0 0 8px;color:#d8b6ff;font-size:12px}.summary-card p,.summary-card li{font-size:11px;line-height:1.7;color:#ded5eb}
-.habit-row{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--border);border-radius:12px;margin:8px 0;background:#201536}.habit-row input{accent-color:#a341ff;width:17px;height:17px}.habit-row button{margin-left:auto;background:transparent;border:0;color:#ff9baa}
-.bottom-nav{display:none}
-@media(max-width:850px){.hero{grid-template-columns:1fr;text-align:center;padding-top:48px}.hero p{margin-left:auto;margin-right:auto}.hero-actions{justify-content:center}.hero-art{min-height:250px}.grid{grid-template-columns:repeat(2,1fr)}.top-picks{grid-template-columns:1fr}.categories{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:560px){.nav{padding:12px 15px}.navlinks{display:none}.container{padding:0 14px 85px}.hero{padding:42px 3px 25px;min-height:auto}h1{font-size:43px;letter-spacing:-2px}.hero-art{min-height:195px}.laptop{height:155px}.laptop-mark{font-size:55px}.float-icon{font-size:25px;padding:8px}.filters{justify-content:flex-start;flex-wrap:nowrap;overflow:auto;padding-bottom:8px;margin-bottom:27px}.filter{white-space:nowrap}.grid{grid-template-columns:1fr;gap:11px}.tool-card{min-height:125px;padding:17px}.categories{grid-template-columns:repeat(2,1fr)}.section-head h2{font-size:18px}.pick{min-height:125px}.modal{padding:7px}.modal-box{padding:16px;border-radius:18px}.note-grid{grid-template-columns:1fr}.bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:12;background:#10091ff2;border-top:1px solid var(--border);justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(15px)}.bottom-nav a{font-size:10px;color:#c8b9df;text-align:center}.bottom-nav span{display:block;font-size:19px;margin-bottom:3px}}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+  margin:10px 0 52px;
+}
+.stat{
+  text-align:center;padding:17px;border-radius:17px;
+  background:#ffffff06;border:1px solid var(--border);
+}
+.stat strong{display:block;font-size:23px;color:#c3a3ff}
+.stat span{font-size:12px;color:var(--muted)}
+.section{padding:34px 0 45px}
+.section-heading{
+  display:flex;align-items:end;justify-content:space-between;
+  gap:20px;margin-bottom:23px;
+}
+.section-heading h2{font-size:28px;letter-spacing:-.8px;margin:0 0 7px}
+.section-heading p{margin:0;color:var(--muted);font-size:14px}
+.search-wrap{
+  display:flex;align-items:center;gap:12px;
+  padding:9px 15px;border:1px solid var(--border);
+  background:#171528;border-radius:15px;
+  max-width:520px;margin-bottom:18px;
+}
+.search-wrap span{font-size:20px;color:#b99aff}
+.search-wrap input{
+  background:transparent;border:0;outline:0;color:white;
+  width:100%;padding:8px;font-size:15px;
+}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:24px}
+.chip{
+  padding:9px 15px;border-radius:99px;
+  border:1px solid var(--border);background:#ffffff06;
+  color:var(--muted);font-size:13px;font-weight:600;
+}
+.chip.active,.chip:hover{
+  background:#8b5aff23;border-color:#a77aff88;color:#d4bcff;
+}
+.tools-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;
+}
+.tool-card{
+  position:relative;text-align:left;min-width:0;
+  padding:19px;border-radius:19px;
+  color:var(--text);background:linear-gradient(145deg,#19182d,#11111f);
+  border:1px solid var(--border);transition:.22s;
+  min-height:170px;overflow:hidden;
+}
+.tool-card:before{
+  content:"";position:absolute;inset:auto -35px -65px auto;
+  width:120px;height:120px;border-radius:50%;
+  background:var(--card-glow,#8c5cff);opacity:.08;filter:blur(24px);
+}
+.tool-card:hover{
+  transform:translateY(-5px);border-color:#a27aff88;
+  box-shadow:0 13px 35px #0006,0 0 24px #8b5aff19;
+}
+.tool-icon{
+  width:45px;height:45px;border-radius:14px;
+  display:grid;place-items:center;font-size:22px;
+  background:linear-gradient(140deg,#8e5cff35,#4c8fff20);
+  border:1px solid #a77aff30;margin-bottom:15px;
+}
+.tool-card h3{font-size:15px;margin:0 0 7px}
+.tool-card p{font-size:12px;line-height:1.55;color:var(--muted);margin:0}
+.tool-arrow{position:absolute;right:17px;top:19px;color:#b89aff;font-size:18px}
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.category-card{
+  display:flex;align-items:center;gap:13px;padding:17px;
+  border:1px solid var(--border);border-radius:17px;
+  background:#ffffff06;cursor:pointer;transition:.2s;
+}
+.category-card:hover{border-color:#a77aff88;background:#8b5aff12}
+.category-card .cat-icon{font-size:25px}
+.category-card strong{display:block;font-size:14px}
+.category-card small{color:var(--muted);font-size:11px}
+.featured{
+  border:1px solid #a77aff33;border-radius:23px;padding:25px;
+  background:linear-gradient(115deg,#24183d,#15172b 65%,#131326);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.featured h3{font-size:23px;margin:0 0 8px}
+.featured p{color:var(--muted);font-size:13px;margin:0;line-height:1.6}
+.featured-icon{font-size:48px}
+footer{
+  border-top:1px solid var(--border);padding:35px 0 95px;
+  margin-top:45px;text-align:center;color:var(--muted);font-size:13px;
+}
+footer strong{color:#c5a5ff}
+.bottom-nav{
+  display:none;position:fixed;bottom:0;left:0;right:0;z-index:30;
+  padding:9px 8px calc(9px + env(safe-area-inset-bottom));
+  background:#111020ed;backdrop-filter:blur(18px);
+  border-top:1px solid var(--border);
+  grid-template-columns:repeat(4,1fr);
+}
+.bottom-nav button{
+  border:0;background:transparent;color:var(--muted);
+  font-size:11px;padding:5px;display:grid;gap:4px;justify-items:center;
+}
+.bottom-nav span{font-size:19px}
+.bottom-nav button.active{color:#c7a7ff}
+
+/* Modal and tool controls */
+.modal{
+  display:none;position:fixed;inset:0;z-index:50;
+  background:#05050dcc;backdrop-filter:blur(9px);
+  padding:20px;overflow:auto;align-items:center;justify-content:center;
+}
+.modal.open{display:flex}
+.modal-box{
+  width:min(650px,100%);max-height:90vh;overflow:auto;
+  padding:25px;border-radius:23px;
+  background:linear-gradient(145deg,#1d1a32,#11111f);
+  border:1px solid #a77aff55;box-shadow:0 25px 90px #000b;
+}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}
+.modal-head h2{font-size:22px;margin:0}
+.close-btn{
+  width:37px;height:37px;border-radius:11px;
+  background:#ffffff0b;border:1px solid var(--border);
+  color:white;font-size:21px;
+}
+.tool-form{display:grid;gap:14px}
+.field{display:grid;gap:7px}
+.field label{font-size:13px;color:#c9c3dc;font-weight:600}
+.field input,.field textarea,.field select{
+  width:100%;padding:13px 14px;border-radius:12px;
+  border:1px solid #ffffff20;background:#0d0d1b;
+  color:white;outline:none;min-width:0;
+}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#9b72ff}
+.field textarea{min-height:115px;resize:vertical;line-height:1.6}
+.field select option{background:#151528}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result{
+  display:none;padding:15px;border-radius:13px;
+  border:1px solid #9a76ff55;background:#8b5aff12;
+  color:#e4d9ff;line-height:1.6;overflow-wrap:anywhere;
+}
+.result.show{display:block}
+.result.error{border-color:#ff777766;background:#ff555510;color:#ffc2c2}
+.result img{max-width:100%;height:auto;border-radius:10px}
+.result canvas{max-width:100%;height:auto}
+.result a{color:#c5a5ff;text-decoration:underline}
+.action-btn{
+  border:0;border-radius:12px;padding:13px 17px;
+  background:linear-gradient(110deg,#925bff,#653dff);
+  color:white;font-weight:700;
+}
+.action-btn:disabled{opacity:.5;cursor:not-allowed}
+.muted-note{font-size:12px;color:var(--muted);line-height:1.6}
+.flashcard{
+  min-height:170px;padding:24px;border-radius:18px;
+  display:grid;place-items:center;text-align:center;
+  background:linear-gradient(140deg,#e8cfff,#b6d8ff);
+  color:#28203e;font-weight:700;font-size:20px;
+  cursor:pointer;box-shadow:0 10px 35px #0004;
+}
+.flashcard small{font-size:11px;color:#554b70;display:block;margin-top:15px}
+.flash-actions{display:flex;gap:10px;flex-wrap:wrap}
+.habit-row{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:12px;border-radius:12px;
+  background:#ffffff08;border:1px solid var(--border);
+}
+.habit-row button{border:0;background:#8b5aff25;color:#d8c4ff;border-radius:9px;padding:8px 10px}
+.timer-display{
+  text-align:center;font-size:65px;font-weight:800;
+  letter-spacing:-3px;color:#c7a5ff;padding:20px;
+}
+.progress-track{height:8px;border-radius:20px;background:#ffffff12;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#8754ff,#6caaff);transition:width .3s}
+.hidden{display:none!important}
+@media(max-width:900px){
+  .tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .category-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{gap:20px}
+}
+@media(max-width:650px){
+  .nav{min-height:65px}
+  .nav-links{display:none}
+  .nav-cta{padding:10px 13px;font-size:12px}
+  .logo{font-size:18px}
+  .hero{padding:48px 0 30px}
+  .hero-grid{grid-template-columns:1fr}
+  .hero h1{font-size:44px;letter-spacing:-2px}
+  .hero p{font-size:15px}
+  .hero-art{min-height:270px}
+  .laptop{width:300px}
+  .laptop-screen{height:180px}
+  .float-icon{width:44px;height:44px;font-size:20px}
+  .stats{margin-bottom:30px}
+  .stat{padding:13px 5px}
+  .stat strong{font-size:19px}
+  .section{padding:25px 0 30px}
+  .section-heading h2{font-size:23px}
+  .tools-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tool-card{padding:14px;min-height:160px}
+  .tool-icon{width:40px;height:40px}
+  .category-grid{gap:9px}
+  .category-card{padding:12px;gap:9px}
+  .featured{padding:19px}
+  .featured h3{font-size:19px}
+  .bottom-nav{display:grid}
+  footer{padding-bottom:100px}
+  .modal{padding:10px;align-items:flex-end}
+  .modal-box{max-height:93vh;padding:19px;border-radius:22px 22px 12px 12px}
+  .form-row{grid-template-columns:1fr}
+}
+@media(max-width:360px){
+  .tools-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
-<header><div class="nav">
-<a class="brand" href="#">
-<div class="brand-icon">⬡</div><div><div class="logo">ToolsNest<span>Hub</span></div><div class="creator">All Your Tools. In One Nest.</div></div>
-</a>
-<nav class="navlinks"><a href="#">⌂ Home</a><a href="#categories">▦ Categories</a><a href="#about">ⓘ About</a><a href="mailto:toolsnesthub@gmail.com">✉ Contact</a></nav>
-<span class="nav-creator">Created by Xyriss ✦</span>
-</div></header>
-<main class="container">
-<section class="hero">
-<div><div class="eyebrow">⭐ YOUR ULTIMATE ONLINE TOOLKIT</div>
-<h1>Work Smarter,<br><span class="gradient">Not Harder.</span></h1>
-<p>Powerful, free and aesthetic tools to boost your productivity, creativity and everyday life.</p>
-<div class="hero-actions"><a class="primary" href="#tools">🚀 Explore Tools →</a><a class="secondary" href="#picks">▷ Discover Top Picks</a></div></div>
-<div class="hero-art"><div class="float-icon one">🧮</div><div class="float-icon two">📄</div><div class="float-icon three">🖼️</div><div class="laptop"><div class="laptop-mark">⬡</div></div></div>
+<header>
+  <div class="container nav">
+    <a class="logo" href="#">
+      <div class="logo-icon">✦</div>
+      Tools<span>NestHub</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#tools">All Tools</a>
+      <a href="#categories">Categories</a>
+      <a href="#about">About</a>
+    </nav>
+    <button class="nav-cta" onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">Explore Tools ↗</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">✦ YOUR EVERYDAY DIGITAL TOOLKIT</div>
+      <h1>Work Smarter,<br><span class="gradient-text">Not Harder.</span></h1>
+      <p>Discover simple, powerful and free online tools that make everyday tasks easier. Calculate, convert, create and stay productive — all in one place.</p>
+      <div class="hero-actions">
+        <button class="primary-btn" onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">Explore Tools →</button>
+        <a class="secondary-btn" href="#categories">Browse Categories</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="orb"></div>
+      <div class="float-icon one">📄</div>
+      <div class="float-icon two">⚡</div>
+      <div class="float-icon three">✦</div>
+      <div class="laptop">
+        <div class="laptop-screen">
+          <div class="screen-top"><i></i><i></i><i></i></div>
+          <div class="screen-card">
+            <div class="screen-line"></div>
+            <div class="screen-line short"></div>
+          </div>
+          <div class="screen-tools"><i></i><i></i><i></i></div>
+          <div class="screen-card" style="margin-top:13px">
+            <div class="screen-line short"></div>
+            <div class="screen-line"></div>
+          </div>
+        </div>
+        <div class="laptop-base"></div>
+      </div>
+    </div>
+  </div>
 </section>
-<div class="search-wrap"><input class="search" id="search" placeholder="⌕  Search for any tool..." aria-label="Search tools"><button onclick="document.getElementById('search').focus()">→</button></div>
-<div class="filters" id="filters">
-<button class="filter active" data-category="All">▦ All Tools</button><button class="filter" data-category="Calculators">Calculators</button><button class="filter" data-category="PDF">PDF Tools</button><button class="filter" data-category="Images">Image Tools</button><button class="filter" data-category="Text">Text Tools</button><button class="filter" data-category="Study Tools">Study Tools</button><button class="filter" data-category="Daily Life">Daily Life</button><button class="filter" data-category="Music Tools">Music Tools</button><button class="filter" data-category="Generators">Generators</button>
+
+<div class="container">
+  <div class="stats">
+    <div class="stat"><strong>18+</strong><span>Useful Tools</span></div>
+    <div class="stat"><strong>100%</strong><span>Free to Use</span></div>
+    <div class="stat"><strong>Anytime</strong><span>Browser Based</span></div>
+  </div>
 </div>
-<section id="picks"><div class="section-head"><div><h2>Our Top Picks</h2><p>Most loved tools, just for you ✨</p></div></div>
-<div class="top-picks">
-<div class="pick"><div class="emoji">📝</div><div><h3>Notes Summarizer</h3><p>Turn long notes into concise summaries and key points.</p><button onclick="openTool('summarizer')">Try Now →</button></div></div>
-<div class="pick"><div class="emoji">🗓️</div><div><h3>Habit Tracker</h3><p>Build better habits and track your progress.</p><button onclick="openTool('habits')">Try Now →</button></div></div>
-<div class="pick"><div class="emoji">⏱️</div><div><h3>Pomodoro Focus Timer</h3><p>Focus, take breaks and boost productivity.</p><button onclick="openTool('pomodoro')">Try Now →</button></div></div>
-</div></section>
-<section id="categories"><div class="section-head"><div><h2>All Categories</h2><p>Explore our complete collection of tools.</p></div></div>
-<div class="categories">
-<button class="category" data-jump="Calculators"><span>🧮</span>Calculators</button><button class="category" data-jump="PDF"><span>📕</span>PDF Tools</button><button class="category" data-jump="Images"><span>🏞️</span>Image Tools</button><button class="category" data-jump="Text"><span>🔤</span>Text Tools</button><button class="category" data-jump="Study Tools"><span>📚</span>Study Tools</button><button class="category" data-jump="Daily Life"><span>🗓️</span>Daily Life</button><button class="category" data-jump="Music Tools"><span>🎵</span>Music Tools</button><button class="category" data-jump="Generators"><span>✨</span>Generators</button>
-</div></section>
-<section id="tools"><div class="section-head"><div><h2>Explore All Tools</h2><p>Choose a tool and get started instantly.</p></div><span class="hint" id="count"></span></div><div class="grid" id="toolGrid"></div></section>
-<section class="about" id="about"><h2>About ToolsNestHub</h2><p>ToolsNestHub brings useful calculators, PDF utilities, image tools, text tools, study tools and productivity tools together in one convenient place. Our goal is to make everyday digital tasks easier. Crafted with care by <strong>Xyriss</strong>.</p></section>
+
+<section class="section" id="tools">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <h2>Explore All Tools</h2>
+        <p>Everything you need, neatly organised.</p>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <span>⌕</span>
+      <input id="searchInput" type="search" placeholder="Search for a tool..." autocomplete="off">
+    </div>
+    <div class="chips" id="categoryChips">
+      <button class="chip active" data-category="All">All Tools</button>
+      <button class="chip" data-category="Calculators">Calculators</button>
+      <button class="chip" data-category="PDF & Files">PDF & Files</button>
+      <button class="chip" data-category="Images">Images</button>
+      <button class="chip" data-category="Text & Study">Text & Study</button>
+      <button class="chip" data-category="Productivity">Productivity</button>
+      <button class="chip" data-category="Utilities">Utilities</button>
+    </div>
+    <div class="tools-grid" id="toolGrid"></div>
+    <p id="noTools" class="muted-note hidden">No tools found. Try another search.</p>
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <h2>Browse Categories</h2>
+        <p>Find the right tool for your task.</p>
+      </div>
+    </div>
+    <div class="category-grid">
+      <div class="category-card" data-pick="Calculators"><span class="cat-icon">🧮</span><div><strong>Calculators</strong><small>Numbers made simple</small></div></div>
+      <div class="category-card" data-pick="PDF & Files"><span class="cat-icon">📄</span><div><strong>PDF & Files</strong><small>Manage your documents</small></div></div>
+      <div class="category-card" data-pick="Images"><span class="cat-icon">🖼️</span><div><strong>Image Tools</strong><small>Convert and compress</small></div></div>
+      <div class="category-card" data-pick="Text & Study"><span class="cat-icon">📚</span><div><strong>Text & Study</strong><small>Write and learn better</small></div></div>
+      <div class="category-card" data-pick="Productivity"><span class="cat-icon">🎯</span><div><strong>Productivity</strong><small>Build better routines</small></div></div>
+      <div class="category-card" data-pick="Utilities"><span class="cat-icon">⚡</span><div><strong>Utilities</strong><small>Handy everyday tools</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="featured">
+      <div>
+        <h3>One hub. Endless possibilities.</h3>
+        <p>Simple tools for everyday tasks, designed to be quick, accessible and easy to use.</p>
+      </div>
+      <div class="featured-icon">🚀</div>
+    </div>
+  </div>
+</section>
 </main>
-<footer>💜 Made with ♥ by <strong>Xyriss</strong><br><br>ToolsNestHub · Work Smart. Live Better.</footer>
-<nav class="bottom-nav"><a href="#"><span>⌂</span>Home</a><a href="#categories"><span>▦</span>Categories</a><a href="#about"><span>ⓘ</span>About</a><a href="mailto:toolsnesthub@gmail.com"><span>✉</span>Contact</a></nav>
-<div class="modal" id="modal"><div class="modal-box"><div class="modal-top"><h2 id="modalTitle">Tool</h2><button class="close" id="closeModal">×</button></div><div id="toolBody"></div></div></div>
+
+<footer id="about">
+  <div class="container">
+    <div class="logo" style="justify-content:center;margin-bottom:12px">
+      <div class="logo-icon">✦</div>Tools<span>NestHub</span>
+    </div>
+    <p>Simple tools. Smarter everyday work.</p>
+    <p>Made with ♥ by <strong>Xyriss</strong></p>
+    <p>© <span id="year"></span> ToolsNestHub. All rights reserved.</p>
+  </div>
+</footer>
+
+<nav class="bottom-nav">
+  <button class="active" data-scroll="home"><span>⌂</span>Home</button>
+  <button data-scroll="tools"><span>✦</span>Tools</button>
+  <button data-scroll="categories"><span>▦</span>Categories</button>
+  <button data-scroll="about"><span>♡</span>About</button>
+</nav>
+
+<div class="modal" id="toolModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="modalTitle">Tool</h2>
+      <button class="close-btn" id="closeModal" aria-label="Close">×</button>
+    </div>
+    <div id="toolContent"></div>
+  </div>
+</div>
+
 <script>
-const tools=[
-["percent","Percentage Calculator","％","Calculators","Calculate percentages quickly."],
-["age","Age Calculator","🎂","Calculators","Find your exact age."],
-["words","Word Counter","✍️","Text","Count words, characters and sentences."],
-["date","Date Calculator","📅","Calculators","Calculate days between dates."],
-["units","Unit Converter","📏","Calculators","Convert length, weight and temperature."],
-["qr","QR Code Generator","▦","Generators","Create and download QR codes."],
-["social","Social Media Link Checker","🔗","Daily Life","Identify social media links."],
-["imagepdf","Image to PDF Converter","🖼️","PDF","Turn images into PDF files."],
-["compresspdf","PDF Compressor","🗜️","PDF","Recompress PDF pages to reduce file size."],
-["mergepdf","PDF Merger","📚","PDF","Combine multiple PDF files."],
-["jpgpdf","JPG to PDF Converter","📄","PDF","Convert JPG and PNG images to PDF."],
-["pdftoword","PDF to Word Converter","📝","PDF","Extract selectable text into Word."],
-["imagecompress","Image Compressor","🌄","Images","Reduce image file size."],
-["flashcards","Flashcard Maker","🧠","Study Tools","Create and study flip cards."],
-["lyrics","Lyrics Finder","🎵","Music Tools","Find songs and lyrics online."],
-["summarizer","Notes Summarizer","📝","Study Tools","Create extractive summaries from notes."],
-["habits","Habit Tracker","🗓️","Daily Life","Track daily habits and streaks."],
-["pomodoro","Pomodoro Focus Timer","⏱️","Daily Life","Focus with timed work and break sessions."]
-].map(([id,name,icon,category,desc])=>({id,name,icon,category,desc}));
-const $=id=>document.getElementById(id);let currentCategory="All";
-function renderTools(){const q=$("search").value.toLowerCase().trim();const list=tools.filter(t=>(currentCategory==="All"||t.category===currentCategory)&&(t.name+" "+t.desc+" "+t.category).toLowerCase().includes(q));$("count").textContent=list.length+" tools";$("toolGrid").innerHTML=list.length?list.map(t=>`<button class="tool-card" data-tool="${t.id}"><div class="tool-icon">${t.icon}</div><h3>${t.name}</h3><p>${t.desc}</p><small>${t.category} · Open tool →</small></button>`).join(""):'<div class="result">No tools found. Try another search.</div>'}
-$("search").addEventListener("input",renderTools);
-$("filters").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;currentCategory=b.dataset.category;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderTools()});
-$("toolGrid").addEventListener("click",e=>{const b=e.target.closest("[data-tool]");if(b)openTool(b.dataset.tool)});
-document.querySelectorAll("[data-jump]").forEach(b=>b.addEventListener("click",()=>{currentCategory=b.dataset.jump;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.category===currentCategory));renderTools();$("tools").scrollIntoView({behavior:"smooth"})}));
-$("closeModal").onclick=closeTool;$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeTool()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTool()});
-let timerInterval=null,timerSeconds=1500,timerMode="Focus",timerSessions=Number(localStorage.getItem("tnh_sessions")||0);
-function closeTool(){if(timerInterval){clearInterval(timerInterval);timerInterval=null}$("modal").classList.remove("show");$("toolBody").innerHTML=""}
-function openTool(id){const t=tools.find(x=>x.id===id);if(!t)return;if(timerInterval){clearInterval(timerInterval);timerInterval=null} $("modalTitle").textContent=t.name;$("toolBody").innerHTML=toolMarkup(id);$("modal").classList.add("show");if(id==="flashcards")displayFlashcard();if(id==="habits")renderHabits();if(id==="pomodoro")updateTimer()}
-function toolMarkup(id){switch(id){
-case"percent":return `<label>Percentage</label><input class="field" id="p1" type="number" placeholder="20"><label>Of which number?</label><input class="field" id="p2" type="number" placeholder="500"><button class="action" onclick="calcPercent()">Calculate</button><div class="result" id="result">Your answer appears here.</div>`;
-case"age":return `<label>Date of birth</label><input class="field" id="birth" type="date"><button class="action" onclick="calcAge()">Calculate age</button><div class="result" id="result"></div>`;
-case"words":return `<label>Your text</label><textarea class="field" id="wordText" rows="7" placeholder="Start typing..."></textarea><div class="result" id="wordResult">Words: 0 · Characters: 0 · Sentences: 0</div>`;
-case"date":return `<label>Start date</label><input class="field" id="date1" type="date"><label>End date</label><input class="field" id="date2" type="date"><button class="action" onclick="calcDates()">Calculate</button><div class="result" id="result"></div>`;
-case"units":return `<label>Conversion</label><select class="field" id="unitType"><option value="km">Kilometres to miles</option><option value="mi">Miles to kilometres</option><option value="kg">Kilograms to pounds</option><option value="lb">Pounds to kilograms</option><option value="c">Celsius to Fahrenheit</option><option value="f">Fahrenheit to Celsius</option></select><label>Value</label><input class="field" id="unitValue" type="number"><button class="action" onclick="convertUnit()">Convert</button><div class="result" id="result"></div>`;
-case"qr":return `<label>Text or URL</label><input class="field" id="qrText" placeholder="https://example.com"><button class="action" onclick="generateQR()">Generate QR</button><button class="action secondary" onclick="downloadQR()">Download PNG</button><div class="result"><div id="qrCanvas"></div></div>`;
-case"social":return `<label>Social media URL</label><input class="field" id="socialUrl" placeholder="https://instagram.com/..."><button class="action" onclick="checkSocial()">Check link</button><div class="result" id="result">Supports Instagram, Facebook, TikTok, Pinterest and YouTube.</div>`;
-case"imagepdf":case"jpgpdf":return `<label>Select images</label><input class="field file" id="imageFiles" type="file" accept="image/*" multiple><label>Page size</label><select class="field" id="imgPage"><option value="a4">A4</option><option value="letter">US Letter</option><option value="fit">Fit image to page</option></select><label>Orientation</label><select class="field" id="imgOrientation"><option value="auto">Auto</option><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select><label>Margins (mm)</label><input class="field" id="imgMargin" type="number" min="0" max="40" value="10"><button class="action" onclick="imagesToPDF()">Create PDF</button><div class="result" id="result">Each image becomes a page. Selected order is preserved.</div>`;
-case"compresspdf":return `<label>Select PDF</label><input class="field file" id="compressFile" type="file" accept="application/pdf,.pdf"><label>Compression level</label><select class="field" id="compressLevel"><option value="0.82">Low — better quality</option><option value="0.62" selected>Medium — balanced</option><option value="0.42">High — smaller output</option></select><button class="action" onclick="compressPDF()">Compress PDF</button><div class="result" id="result">Pages are rendered and recompressed as images. This may reduce size but removes selectable text, links and form fields.</div>`;
-case"mergepdf":return `<label>Select two or more PDFs</label><input class="field file" id="pdfFiles" type="file" accept="application/pdf,.pdf" multiple><button class="action" onclick="mergePDFs()">Merge PDFs</button><div class="result" id="result">Files are merged in the order selected.</div>`;
-case"pdftoword":return `<label>Select PDF</label><input class="field file" id="wordPDF" type="file" accept="application/pdf,.pdf"><button class="action" onclick="pdfToWord()">Convert to Word</button><div class="result" id="result">Extracts selectable text. Scanned pages need OCR and complex layouts may differ.</div>`;
-case"imagecompress":return `<label>Select image</label><input class="field file" id="imageCompressFile" type="file" accept="image/*"><label>JPG quality</label><input class="field" id="imageQuality" type="range" min="30" max="95" value="75"><button class="action" onclick="compressImage()">Compress image</button><div class="result" id="result"></div>`;
-case"flashcards":return `<div class="flash-wrap"><div class="flash-heading"><h3>Study beautifully ✦</h3><p>Create a card, flip it, and learn something new.</p></div><div class="flash-create"><label>Question / Front</label><textarea class="flash-input" id="flashQuestion" rows="2"></textarea><label>Answer / Back</label><textarea class="flash-input" id="flashAnswer" rows="2"></textarea><button class="action" onclick="addFlashcard()">＋ Add flashcard</button></div><div id="flashStudy"></div><p class="hint">Cards are saved in this browser.</p></div>`;
-case"summarizer":return `<label>Paste or type your notes</label><textarea class="field" id="notesInput" rows="9" placeholder="Paste your notes here..."></textarea><label>Summary length</label><select class="field" id="summaryLength"><option value="3">Short</option><option value="5" selected>Medium</option><option value="8">Detailed</option></select><button class="action" onclick="summarizeNotes()">Summarize notes</button><div id="summaryOutput"></div><p class="hint">Uses extractive text processing in your browser, not AI. It selects sentences from your original notes and may miss context.</p>`;
-case"habits":return `<div class="flash-heading"><h3>Your daily progress ✦</h3><p>Small steps make big changes.</p></div><label>New habit</label><div style="display:flex;gap:8px"><input class="field" id="habitName" placeholder="e.g. Read 10 pages"><button class="action" onclick="addHabit()">Add</button></div><div id="habitList"></div><div class="result" id="habitStats"></div><p class="hint">Your habits and daily check-ins are stored on this device.</p>`;
-case"pomodoro":return `<div class="timer-sub" id="timerMode">FOCUS SESSION</div><div class="timer-ring"><div class="timer-time" id="timerDisplay">25:00</div></div><div class="timer-sub">Completed sessions: <strong id="timerSessions">${timerSessions}</strong></div><div style="display:flex;justify-content:center;gap:8px;margin:18px"><button class="action" onclick="startTimer()">Start</button><button class="action secondary" onclick="pauseTimer()">Pause</button><button class="action secondary" onclick="resetTimer()">Reset</button></div><div style="display:flex;justify-content:center;gap:8px"><button class="action secondary" onclick="setTimerMode('Focus')">Focus 25m</button><button class="action secondary" onclick="setTimerMode('Short Break')">Break 5m</button><button class="action secondary" onclick="setTimerMode('Long Break')">Long 15m</button></div><p class="hint">Keep this page open while the timer runs.</p>`;
-case"lyrics":return `<label>Song title</label><input class="field" id="lyricsSong" placeholder="Song name"><label>Artist (optional)</label><input class="field" id="lyricsArtist" placeholder="Artist"><button class="action" onclick="findLyrics('google')">Search lyrics</button><button class="action secondary" onclick="findLyrics('genius')">Search Genius</button><p class="hint">Opens external search results. ToolsNestHub does not host copyrighted lyrics.</p>`;
-default:return"Tool unavailable."}}
-function result(s){const el=$("result");if(el)el.textContent=s}
-function downloadBlob(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
-function readFile(f){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(Error("Could not read file"));r.readAsArrayBuffer(f)})}
-function loadImage(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>{URL.revokeObjectURL(u);no(Error("Could not load image"))};i.src=u})}
-function calcPercent(){if($("p1").value===""||$("p2").value==="")return result("Enter both numbers.");result(`${$("p1").value}% of ${$("p2").value} = ${(Number($("p1").value)*Number($("p2").value)/100).toLocaleString()}`)}
-function calcAge(){if(!$("birth").value)return result("Choose your birth date.");const [y,m,d]=$("birth").value.split("-").map(Number),b=new Date(y,m-1,d),t=new Date();if(b>t)return result("Birth date cannot be in the future.");let yy=t.getFullYear()-y,mm=t.getMonth()-(m-1),dd=t.getDate()-d;if(dd<0){mm--;dd+=new Date(t.getFullYear(),t.getMonth(),0).getDate()}if(mm<0){yy--;mm+=12}result(`You are ${yy} years, ${mm} months and ${dd} days old.`)}
-$("toolBody").addEventListener("input",e=>{if(e.target.id==="wordText"){const v=e.target.value;$("wordResult").textContent=`Words: ${v.trim()?v.trim().split(/\s+/).length:0} · Characters: ${v.length} · Sentences: ${v.trim()?v.split(/[.!?]+/).filter(x=>x.trim()).length:0}`}})
-function calcDates(){if(!$("date1").value||!$("date2").value)return result("Choose both dates.");const a=new Date($("date1").value+"T00:00:00Z"),b=new Date($("date2").value+"T00:00:00Z");result(`Difference: ${Math.abs(b-a)/86400000} days.`)}
-function convertUnit(){if($("unitValue").value==="")return result("Enter a value.");const v=Number($("unitValue").value),t=$("unitType").value,fn={km:[v*.621371,"miles"],mi:[v/ .621371,"kilometres"],kg:[v*2.20462,"pounds"],lb:[v/2.20462,"kilograms"],c:[v*9/5+32,"°F"],f:[(v-32)*5/9,"°C"]};result(`${fn[t][0].toLocaleString(undefined,{maximumFractionDigits:5)} ${fn[t][1]}`)}
-function generateQR(){const v=$("qrText").value.trim();if(!v)return result("Enter text or a URL.");if(!window.QRCode)return result("QR library did not load.");$("qrCanvas").innerHTML="";new QRCode($("qrCanvas"),{text:v,width:220,height:220,correctLevel:QRCode.CorrectLevel.H})}
-function downloadQR(){const c=$("qrCanvas").querySelector("canvas");if(!c)return alert("Generate a QR code first.");c.toBlob(b=>downloadBlob(b,"ToolsNestHub-QR.png"))}
-function checkSocial(){try{const h=new URL($("socialUrl").value).hostname.replace(/^www\./,"").toLowerCase(),m={"instagram.com":"Instagram","facebook.com":"Facebook","fb.watch":"Facebook","tiktok.com":"TikTok","pinterest.com":"Pinterest","pin.it":"Pinterest","youtube.com":"YouTube","youtu.be":"YouTube"};const found=Object.entries(m).find(([d])=>h===d||h.endsWith("."+d));result(found?"Platform detected: "+found[1]:"Unsupported social platform.")}catch(e){result("Enter a valid URL beginning with https://")}}
-async function imagesToPDF(){const files=[...$("imageFiles").files];if(!files.length)return result("Select at least one image.");try{result("Creating PDF…");const {jsPDF}=window.jspdf,format=$("imgPage").value,orientation=$("imgOrientation").value,margin=Math.max(0,Math.min(40,Number($("imgMargin").value)||0));let pdf=null;for(let n=0;n<files.length;n++){const img=await loadImage(files[n]);let orient=orientation==="auto"?(img.width>=img.height?"landscape":"portrait"):orientation;let page=format==="fit"?[img.width*.264583+margin*2,img.height*.264583+margin*2]:(format==="letter"?"letter":"a4");if(format!=="fit")page=orient==="landscape"?[page[1],page[0]]:page;const p=pdf||new jsPDF({orientation:orient,unit:"mm",format:page});if(pdf)p.addPage(page,orient);pdf=p;const w=p.internal.pageSize.getWidth(),h=p.internal.pageSize.getHeight(),scale=Math.min((w-margin*2)/img.width,(h-margin*2)/img.height),iw=img.width*scale,ih=img.height*scale;const c=document.createElement("canvas");c.width=img.width;c.height=img.height;c.getContext("2d").drawImage(img,0,0);p.addImage(c.toDataURL("image/jpeg",.94),"JPEG",(w-iw)/2,(h-ih)/2,iw,ih)}pdf.save("ToolsNestHub-Images.pdf");result("PDF created and downloaded.")}catch(e){result("Could not create PDF: "+e.message)}}
-async function mergePDFs(){const fs=[...$("pdfFiles").files];if(fs.length<2)return result("Select at least two PDFs.");try{result("Merging PDFs…");const out=await PDFLib.PDFDocument.create();for(const f of fs){const src=await PDFLib.PDFDocument.load(await readFile(f));const pages=await out.copyPages(src,src.getPageIndices());pages.forEach(p=>out.addPage(p))}const bytes=await out.save();downloadBlob(new Blob([bytes],{type:"application/pdf"}),"ToolsNestHub-Merged.pdf");result("Merged "+fs.length+" PDFs successfully.")}catch(e){result("Could not merge. A file may be invalid or password-protected.")}}
-async function compressPDF(){const f=$("compressFile").files[0];if(!f)return result("Select a PDF.");try{result("Rendering pages for compression…");if(!window.pdfjsLib||!window.jspdf)return result("PDF libraries did not load.");pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await readFile(f))}).promise,{jsPDF}=window.jspdf,q=Number($("compressLevel").value);let out=null;for(let n=1;n<=pdf.numPages;n++){const page=await pdf.getPage(n),viewport=page.getViewport({scale:1.35}),canvas=document.createElement("canvas");canvas.width=Math.round(viewport.width);canvas.height=Math.round(viewport.height);await page.render({canvasContext:canvas.getContext("2d"),viewport}).promise;const img=canvas.toDataURL("image/jpeg",q),w=page.view[2]-page.view[0],h=page.view[3]-page.view[1],orient=w>h?"landscape":"portrait";if(!out)out=new jsPDF({unit:"pt",format:[w,h],orientation:orient,compress:true});else out.addPage([w,h],orient);out.addImage(img,"JPEG",0,0,w,h);canvas.width=1;canvas.height=1}const blob=out.output("blob"),before=f.size,after=blob.size,save=((before-after)/before*100).toFixed(1);downloadBlob(blob,"ToolsNestHub-Compressed.pdf");result(`Original: ${(before/1024).toFixed(1)} KB\nNew: ${(after/1024).toFixed(1)} KB\n${after<before?`Size reduced by ${save}%`:`The new file is ${Math.abs(save)}% larger; try another level.`}\nNote: pages are flattened to images. Text, links, forms and accessibility structure are not preserved.`)}catch(e){result("Could not compress this PDF. It may be damaged, scanned unusually or password-protected.")}}
-async function pdfToWord(){const f=$("wordPDF").files[0];if(!f)return result("Select a PDF.");try{result("Extracting PDF text…");pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await readFile(f))}).promise,paras=[];for(let n=1;n<=pdf.numPages;n++){const p=await pdf.getPage(n),c=await p.getTextContent();paras.push(new docx.Paragraph({text:"Page "+n,heading:docx.HeadingLevel.HEADING_2}));paras.push(new docx.Paragraph({text:c.items.map(x=>x.str).join(" ")||"[No selectable text on this page]"}))}const d=new docx.Document({sections:[{children:paras}]});downloadBlob(await docx.Packer.toBlob(d),"ToolsNestHub-Converted.docx");result("Word document downloaded. Complex layouts may differ.")}catch(e){result("Conversion failed. The PDF may be scanned, damaged or password-protected.")}}
-async function compressImage(){const f=$("imageCompressFile").files[0];if(!f)return result("Select an image.");try{const i=await loadImage(f),c=document.createElement("canvas");c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext("2d").drawImage(i,0,0);c.toBlob(b=>{if(!b)return result("Could not compress image.");downloadBlob(b,"ToolsNestHub-Compressed.jpg");result(`Original ${(f.size/1024).toFixed(1)} KB · New ${(b.size/1024).toFixed(1)} KB`) },"image/jpeg",Number($("imageQuality").value)/100)}catch(e){result("Could not compress image.")}}
-let flashcards=[];try{flashcards=JSON.parse(localStorage.getItem("tnh_flashcards")||"[]");if(!Array.isArray(flashcards))flashcards=[]}catch(e){flashcards=[]}let flashIndex=0,flashFlipped=false;
-function saveFlash(){localStorage.setItem("tnh_flashcards",JSON.stringify(flashcards))}
-function addFlashcard(){const q=$("flashQuestion").value.trim(),a=$("flashAnswer").value.trim();if(!q||!a)return alert("Enter both a question and answer.");flashcards.push({q,a});saveFlash();flashIndex=flashcards.length-1;flashFlipped=false;$("flashQuestion").value="";$("flashAnswer").value="";displayFlashcard()}
-function displayFlashcard(){const el=$("flashStudy");if(!el)return;if(!flashcards.length){el.innerHTML='<div class="result">🌷 Your study deck is waiting. Add your first card above.</div>';return}flashIndex=Math.min(flashIndex,flashcards.length-1);const c=flashcards[flashIndex];el.innerHTML=`<div class="hint">CARD ${flashIndex+1} OF ${flashcards.length}</div><div class="progress"><span style="width:${(flashIndex+1)/flashcards.length*100}%"></span></div><div class="flash-scene" onclick="flipFlashcard()"><div class="flash-card ${flashFlipped?"flipped":""}" id="flashCard"><div class="flash-face"><small>QUESTION</small><strong id="flashQ"></strong></div><div class="flash-face flash-back"><small>ANSWER</small><strong id="flashA"></strong></div></div></div><div class="flash-controls"><button class="action secondary" onclick="moveFlash(-1)">← Previous</button><button class="action" onclick="flipFlashcard()">↻ Flip</button><button class="action secondary" onclick="moveFlash(1)">Next →</button></div><button class="action secondary" onclick="deleteFlash()">Delete card</button>`;$("flashQ").textContent=c.q;$("flashA").textContent=c.a}
-function flipFlashcard(){flashFlipped=!flashFlipped;$("flashCard")?.classList.toggle("flipped",flashFlipped)}
-function moveFlash(d){flashIndex=(flashIndex+d+flashcards.length)%flashcards.length;flashFlipped=false;displayFlashcard()}
-function deleteFlash(){if(!confirm("Delete this card?"))return;flashcards.splice(flashIndex,1);saveFlash();flashIndex=Math.max(0,flashIndex-1);displayFlashcard()}
-function summarizeNotes(){const text=$("notesInput").value.trim();if(!text)return $("summaryOutput").innerHTML='<div class="result">Paste some notes first.</div>';const sentences=text.match(/[^.!?]+[.!?]?/g)||[text],clean=sentences.map((s,i)=>({s:s.trim(),i})).filter(x=>x.s.length>20);const words=text.toLowerCase().match(/[a-z0-9']+/g)||[],stop=new Set("the and for that with this from have are was were you your into about their they them then than but not can will has had its our out use used using also".split(" ")),freq={};words.forEach(w=>{if(w.length>3&&!stop.has(w))freq[w]=(freq[w]||0)+1});const scored=clean.map(x=>({...x,score:(x.s.toLowerCase().match(/[a-z0-9']+/g)||[]).reduce((n,w)=>n+(freq[w]||0),0)}));const count=Number($("summaryLength").value),chosen=scored.sort((a,b)=>b.score-a.score).slice(0,count).sort((a,b)=>a.i-b.i);const keys=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]);$("summaryOutput").innerHTML=`<div class="note-grid"><div class="summary-card"><h4>✦ SUMMARY</h4><p id="summaryText"></p><button class="action" onclick="copySummary()">Copy</button></div><div class="summary-card"><h4>✧ KEYWORDS</h4><p>${keys.join(" · ")||"No keywords found"}</p></div></div><div class="summary-card" style="margin-top:10px"><h4>KEY POINTS</h4><ul id="summaryPoints"></ul></div>`;$("summaryText").textContent=chosen.map(x=>x.s).join(" ");chosen.forEach(x=>{const li=document.createElement("li");li.textContent=x.s;$("summaryPoints").appendChild(li)})}
-function copySummary(){navigator.clipboard?.writeText($("summaryText").textContent).then(()=>alert("Summary copied.")).catch(()=>alert("Copy is unavailable in this browser."))}
-let habits=[];try{habits=JSON.parse(localStorage.getItem("tnh_habits")||"[]");if(!Array.isArray(habits))habits=[]}catch(e){habits=[]}
-const today=()=>new Date().toISOString().slice(0,10);
-function saveHabits(){localStorage.setItem("tnh_habits",JSON.stringify(habits))}
-function addHabit(){const name=$("habitName").value.trim();if(!name)return;habits.push({name,done:[]});saveHabits();renderHabits()}
-function renderHabits(){const el=$("habitList");if(!el)return;el.innerHTML="";habits.forEach((h,i)=>{const done=h.done.includes(today()),row=document.createElement("div");row.className="habit-row";const cb=document.createElement("input");cb.type="checkbox";cb.checked=done;cb.onchange=()=>{h.done= h.done.filter(d=>d!==today());if(cb.checked)h.done.push(today());saveHabits();renderHabits()};const label=document.createElement("span");label.textContent=h.name;const del=document.createElement("button");del.textContent="✕";del.onclick=()=>{habits.splice(i,1);saveHabits();renderHabits()};row.append(cb,label,del);el.appendChild(row)});const completed=habits.filter(h=>h.done.includes(today())).length;$("habitStats").textContent=`Today's progress: ${completed} of ${habits.length} habits completed.`}
-function setTimerMode(mode){if(timerInterval)clearInterval(timerInterval);timerInterval=null;timerMode=mode;timerSeconds=mode==="Focus"?1500:mode==="Short Break"?300:900;updateTimer()}
-function updateTimer(){if(!$("timerDisplay"))return;$("timerDisplay").textContent=String(Math.floor(timerSeconds/60)).padStart(2,"0")+":"+String(timerSeconds%60).padStart(2,"0");$("timerMode").textContent=timerMode.toUpperCase()+" SESSION";$("timerSessions").textContent=timerSessions}
-function startTimer(){if(timerInterval)return;timerInterval=setInterval(()=>{timerSeconds--;if(timerSeconds<=0){clearInterval(timerInterval);timerInterval=null;if(timerMode==="Focus"){timerSessions++;localStorage.setItem("tnh_sessions",timerSessions)}alert(timerMode+" session complete!");setTimerMode(timerMode==="Focus"?"Short Break":"Focus")}updateTimer()},1000)}
-function pauseTimer(){if(timerInterval)clearInterval(timerInterval);timerInterval=null}
-function resetTimer(){pauseTimer();setTimerMode(timerMode)}
-function findLyrics(p){const s=$("lyricsSong").value.trim(),a=$("lyricsArtist").value.trim();if(!s)return alert("Enter a song title.");const q=encodeURIComponent([s,a,"lyrics"].filter(Boolean).join(" "));window.open(p==="genius"?"https://genius.com/search?q="+q:"https://www.google.com/search?q="+q,"_blank","noopener")}
+"use strict";
+
+/* =========================================================
+   TOOLS NEST HUB — MAIN APPLICATION
+   ========================================================= */
+
+const $ = id => document.getElementById(id);
+
+const tools = [
+  {id:"percentage",name:"Percentage Calculator",icon:"％",category:"Calculators",desc:"Calculate percentages quickly."},
+  {id:"age",name:"Age Calculator",icon:"🎂",category:"Calculators",desc:"Find your exact age."},
+  {id:"word",name:"Word Counter",icon:"📝",category:"Text & Study",desc:"Count words, characters and sentences."},
+  {id:"date",name:"Date Calculator",icon:"📅",category:"Calculators",desc:"Calculate the days between dates."},
+  {id:"unit",name:"Unit Converter",icon:"⚖️",category:"Calculators",desc:"Convert common units instantly."},
+  {id:"qr",name:"QR Code Generator",icon:"▦",category:"Utilities",desc:"Create QR codes from text or links."},
+  {id:"social",name:"Social Media Link Checker",icon:"🔗",category:"Utilities",desc:"Check and clean social profile links."},
+  {id:"imagepdf",name:"Image to PDF Converter",icon:"🖼️",category:"PDF & Files",desc:"Turn images into PDF documents."},
+  {id:"compresspdf",name:"PDF Compressor",icon:"🗜️",category:"PDF & Files",desc:"Reduce PDF file size by rasterising pages."},
+  {id:"mergepdf",name:"PDF Merger",icon:"📚",category:"PDF & Files",desc:"Combine multiple PDFs into one."},
+  {id:"jpgpdf",name:"JPG to PDF Converter",icon:"📷",category:"PDF & Files",desc:"Convert JPG images into a PDF."},
+  {id:"pdfword",name:"PDF to Word Converter",icon:"📃",category:"PDF & Files",desc:"Extract selectable PDF text into DOCX."},
+  {id:"compressimage",name:"Image Compressor",icon:"🌄",category:"Images",desc:"Reduce image file size."},
+  {id:"flashcards",name:"Flashcard Maker",icon:"🃏",category:"Text & Study",desc:"Create and review study cards."},
+  {id:"lyrics",name:"Lyrics Finder",icon:"🎵",category:"Utilities",desc:"Find official lyrics search results."},
+  {id:"summarizer",name:"Notes Summarizer",icon:"📖",category:"Text & Study",desc:"Create a short extractive summary."},
+  {id:"habits",name:"Habit Tracker",icon:"🌱",category:"Productivity",desc:"Track daily habits and progress."},
+  {id:"pomodoro",name:"Pomodoro Focus Timer",icon:"⏱️",category:"Productivity",desc:"Focus with work and break sessions."}
+];
+
+let currentCategory = "All";
+let currentTool = null;
+let timerInterval = null;
+let timerRemaining = 25 * 60;
+let timerMode = "Focus";
+let timerRunning = false;
+
+function safeStoreGet(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch (error) {
+    return fallback;
+  }
+}
+function safeStoreSet(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+function showResult(message, isError = false) {
+  const box = $("toolResult");
+  if (!box) return;
+  box.className = "result show" + (isError ? " error" : "");
+  box.innerHTML = message;
+}
+function resultText(message, isError = false) {
+  showResult(escapeHTML(message), isError);
+}
+function setToolContent(html) {
+  $("toolContent").innerHTML = html;
+}
+function openModal(tool) {
+  currentTool = tool;
+  $("modalTitle").textContent = tool.name;
+  $("toolModal").classList.add("open");
+  document.body.style.overflow = "hidden";
+  renderTool(tool.id);
+}
+function closeModal() {
+  $("toolModal").classList.remove("open");
+  document.body.style.overflow = "";
+  if (timerRunning && currentTool?.id !== "pomodoro") {
+    stopTimer();
+  }
+}
+function renderTools() {
+  const search = $("searchInput").value.trim().toLowerCase();
+  const filtered = tools.filter(tool => {
+    const categoryMatch = currentCategory === "All" || tool.category === currentCategory;
+    const searchMatch = (tool.name + " " + tool.desc + " " + tool.category).toLowerCase().includes(search);
+    return categoryMatch && searchMatch;
+  });
+
+  $("toolGrid").innerHTML = filtered.map(tool => `
+    <button class="tool-card" type="button" data-tool="${tool.id}">
+      <span class="tool-arrow">↗</span>
+      <div class="tool-icon">${tool.icon}</div>
+      <h3>${escapeHTML(tool.name)}</h3>
+      <p>${escapeHTML(tool.desc)}</p>
+    </button>
+  `).join("");
+
+  $("noTools").classList.toggle("hidden", filtered.length !== 0);
+}
+function selectCategory(category) {
+  currentCategory = category;
+  document.querySelectorAll(".chip").forEach(chip => {
+    chip.classList.toggle("active", chip.dataset.category === category);
+  });
+  renderTools();
+  $("tools").scrollIntoView({behavior:"smooth"});
+}
+
+$("toolGrid").addEventListener("click", event => {
+  const card = event.target.closest("[data-tool]");
+  if (!card) return;
+  const tool = tools.find(item => item.id === card.dataset.tool);
+  if (tool) openModal(tool);
+});
+$("categoryChips").addEventListener("click", event => {
+  const chip = event.target.closest("[data-category]");
+  if (chip) selectCategory(chip.dataset.category);
+});
+$("searchInput").addEventListener("input", renderTools);
+document.querySelectorAll(".category-card").forEach(card => {
+  card.addEventListener("click", () => selectCategory(card.dataset.pick));
+});
+document.querySelectorAll(".bottom-nav button").forEach(button => {
+  button.addEventListener("click", () => {
+    const target = $(button.dataset.scroll);
+    if (target) target.scrollIntoView({behavior:"smooth"});
+    document.querySelectorAll(".bottom-nav button").forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+  });
+});
+$("closeModal").addEventListener("click", closeModal);
+$("toolModal").addEventListener("click", event => {
+  if (event.target === $("toolModal")) closeModal();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeModal();
+});
+$("year").textContent = new Date().getFullYear();
+
+/* =========================================================
+   TOOL INTERFACES
+   ========================================================= */
+
+function renderTool(id) {
+  stopTimer();
+  const views = {
+    percentage: `
+      <div class="tool-form">
+        <div class="field"><label>What is the percentage?</label><input id="percentValue" type="number" placeholder="e.g. 20"></div>
+        <div class="field"><label>Of which number?</label><input id="percentTotal" type="number" placeholder="e.g. 150"></div>
+        <button class="action-btn" onclick="calculatePercentage()">Calculate</button>
+        <div id="toolResult" class="result"></div>
+      </div>`,
+    age: `
+      <div class="tool-form">
+        <div class="field"><label>Your date of birth</label><input id="birthDate" type="date"></div>
+        <button class="action-btn" onclick="calculateAge()">Calculate My Age</button>
+        <div id="toolResult" class="result"></div>
+      </div>`,
+    word: `
+      <div class="tool-form">
+        <div class="field"><label>Enter or paste your text</label><textarea id="wordText" placeholder="Start typing or paste your text here..." oninput="updateWordCount()"></textarea></div>
+        <div id="toolResult" class="result show">Words: 0 · Characters: 0 · Sentences: 0 · Reading time: 0 min</div>
+      </div>`,
+    date: `
+      <div class="tool-form">
+        <div class="field"><label>Start date</label><input id="dateStart" type="date"></div>
+        <div class="field"><label>End date</label><input id="dateEnd" type="date"></div>
+        <button class="action-btn" onclick="calculateDateDifference()">Calculate Difference</button>
+        <div id="toolResult" class="result"></div>
+      </div>`,
+    unit: `
+      <div class="tool-form">
+        <div class="field"><label>Value</label><input id="unitValue" type="number" placeholder="Enter a number"></div>
+        <div class="field"><label>Conversion</label>
+          <select id="unitType">
+            <option value="km">Kilometres → Miles</option>
+            <option value="mi">Miles → Kilometres</option>
+            <option value="kg">Kilograms → Pounds</option>
+            <option value="lb">Pounds → Kilograms</option>
+            <option value="c">Celsius → Fahrenheit</option>
+            <option value="f">Fahrenheit → Celsius</option>
+          </select>
+        </div>
+        <button class="action-btn" onclick="convertUnit()">Convert</button>
+        <div id="toolResult" class="result"></div>
+      </div>`,
+    qr: `
+      <div class="tool-form">
+        <div class="field"><label>Text or website URL</label><input id="qrText" placeholder="https://example.com"></div>
+        <button class="action-btn" onclick="generateQR()">Generate QR Code</button>
+        <div id="toolResult" class="result"></div>
+      </div>`,
+    social: `
+      <div class="tool-form">
+        <div class="field"><label>Paste a social media profile link</label><input id="socialUrl" placeholder="https://instagram.com/username"></div>
+        <button class="action-btn" onclick="checkSocialLink()">Check Link</button>
+        <div id="toolResult" class="result"></div>
+        <p class="muted-note">This checks URL formatting and recognises common social platforms. It cannot verify whether an account exists or is active.</p>
+      </div>`,
+    imagepdf: imageToPdfView(false),
+    jpgpdf: imageToPdfView(true),
+    compresspdf: `
+      <div class="tool-form">
+        <div class="field"><label>Select a PDF file</label><input id="pdfCompressFile" type="file" accept="application/pdf"></div>
+        <div class="field"><label>Image quality</label>
+          <select id="pdfQuality"><option value=".85">High quality</option><option value=".65" selected>Balanced</option><option value=".45">Smaller file</option></select>
+        </div>
+        <button class="action-btn" onclick="compressPDF()">Compress PDF</button>
+        <div id="toolResult" class="result"></div>
+        <p class="muted-note">This method converts pages into images. Text selection, links, forms and some accessibility features will not be preserved. The resulting file may sometimes be larger.</p>
+      </div>`,
+    mergepdf: `
+      <div class="tool-form">
+        <div class="field"><label>Select two or more PDF files</label><input id="mergeFiles" type="file" accept="application/pdf" multiple></div>
+        <button class="action-btn" onclick="mergePDFs()">Merge PDFs</button>
+        <div id="toolResult" class="result"></div>
+      </div>`,
+    pdfword: `
+      <div class="tool-form">
+        <div class="field"><label>Select a PDF file</label><input id="pdfWordFile" type="file" accept="application/pdf"></div>
+        <button class="action-btn" onclick="pdfToWord()">Convert to Word</button>
+        <div id="toolResult" class="result"></div>
+        <p class="muted-note">Extracts selectable text only. Scanned pages need OCR and images or complex layouts may not be preserved.</p>
+      </div>`,
+    compressimage: `
+      <div class="tool-form">
+        <div class="field"><label>Select an image</label><input id="compressImageFile" type="file" accept="image/*"></div>
+        <div class="field"><label>Output quality</label><select id="imageQuality"><option value=".9">High</option><option value=".75" selected>Balanced</option><option value=".55">Smaller file</option></select></div>
+        <button class="action-btn" onclick="compressImage()">Compress Image</button>
+        <div id="toolResult" class="result"></div>
+      </div>`,
+    flashcards: flashcardsView(),
+    lyrics: `
+      <div class="tool-form">
+        <div class="field"><label>Song title</label><input id="songTitle" placeholder="Song name"></div>
+        <div class="field"><label>Artist</label><input id="songArtist" placeholder="Artist name"></div>
+        <button class="action-btn" onclick="findLyrics()">Search Lyrics</button>
+        <div id="toolResult" class="result"></div>
+        <p class="muted-note">Opens a web search for lyrics. ToolsNestHub does not host or reproduce copyrighted lyrics.</p>
+      </div>`,
+    summarizer: `
+      <div class="tool-form">
+        <div class="field"><label>Paste your notes or text</label><textarea id="summaryInput" placeholder="Paste your notes here..." style="min-height:180px"></textarea></div>
+        <div class="field"><label>Summary length</label><select id="summaryLength"><option value="3">Very short</option><option value="5" selected>Balanced</option><option value="8">Detailed</option></select></div>
+        <button class="action-btn" onclick="summarizeNotes()">Summarize Notes</button>
+        <div id="toolResult" class="result"></div>
+        <p class="muted-note">Uses a simple extractive method in your browser. It is not an AI summary and may miss context.</p>
+      </div>`,
+    habits: habitTrackerView(),
+    pomodoro: pomodoroView()
+  };
+  setToolContent(views[id] || "<p>Tool unavailable.</p>");
+  if (id === "flashcards") refreshFlashcards();
+  if (id === "habits") renderHabits();
+  if (id === "pomodoro") updateTimerDisplay();
+}
+
+function imageToPdfView(jpgOnly) {
+  return `
+    <div class="tool-form">
+      <div class="field"><label>Select ${jpgOnly ? "JPG" : "image"} files</label><input id="imagePdfFiles" type="file" accept="${jpgOnly ? "image/jpeg" : "image/*"}" multiple></div>
+      <div class="field"><label>Page size</label><select id="pdfPageSize"><option value="a4">A4</option><option value="letter">Letter</option><option value="fit">Fit image to page</option></select></div>
+      <div class="field"><label>Page orientation</label><select id="pdfOrientation"><option value="auto">Automatic</option><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></div>
+      <button class="action-btn" onclick="convertImagesToPDF()">Create PDF</button>
+      <div id="toolResult" class="result"></div>
+    </div>`;
+}
+
+function flashcardsView() {
+  return `
+    <div class="tool-form">
+      <div class="field"><label>Question / Front</label><textarea id="flashQuestion" placeholder="Enter a question..."></textarea></div>
+      <div class="field"><label>Answer / Back</label><textarea id="flashAnswer" placeholder="Enter the answer..."></textarea></div>
+      <button class="action-btn" onclick="addFlashcard()">Save Flashcard</button>
+      <div id="flashcardArea"></div>
+      <div id="toolResult" class="result"></div>
+    </div>`;
+}
+function habitTrackerView() {
+  return `
+    <div class="tool-form">
+      <div class="field"><label>New habit</label><input id="habitName" placeholder="e.g. Read 20 minutes"></div>
+      <button class="action-btn" onclick="addHabit()">Add Habit</button>
+      <div id="habitList"></div>
+      <div id="toolResult" class="result"></div>
+      <p class="muted-note">Your habits are saved locally in this browser.</p>
+    </div>`;
+}
+function pomodoroView() {
+  return `
+    <div class="tool-form">
+      <div class="timer-display" id="timerDisplay">25:00</div>
+      <div style="text-align:center;color:var(--muted)" id="timerModeLabel">Focus session</div>
+      <div class="progress-track"><div class="progress-fill" id="timerProgress"></div></div>
+      <div class="form-row">
+        <div class="field"><label>Focus minutes</label><input id="focusMinutes" type="number" min="1" max="180" value="25"></div>
+        <div class="field"><label>Break minutes</label><input id="breakMinutes" type="number" min="1" max="60" value="5"></div>
+      </div>
+      <div class="flash-actions">
+        <button class="action-btn" id="timerStart" onclick="toggleTimer()">Start</button>
+        <button class="secondary-btn" onclick="resetTimer()">Reset</button>
+        <button class="secondary-btn" onclick="switchTimerMode()">Switch session</button>
+      </div>
+      <div id="toolResult" class="result"></div>
+      <p class="muted-note">Keep this page open while the timer runs. Completed focus sessions are saved in this browser.</p>
+    </div>`;
+}
+
+/* =========================================================
+   CALCULATORS
+   ========================================================= */
+
+function calculatePercentage() {
+  const percent = Number($("percentValue").value);
+  const total = Number($("percentTotal").value);
+  if ($("percentValue").value === "" || $("percentTotal").value === "" || !Number.isFinite(percent) || !Number.isFinite(total)) {
+    return resultText("Please enter both numbers.", true);
+  }
+  resultText(`${percent}% of ${total} = ${(percent / 100 * total).toLocaleString(undefined,{maximumFractionDigits:6})}`);
+}
+function calculateAge() {
+  const value = $("birthDate").value;
+  if (!value) return resultText("Please select your date of birth.", true);
+  const birth = new Date(value + "T00:00:00");
+  const today = new Date();
+  if (Number.isNaN(birth.getTime()) || birth > today) return resultText("Please enter a valid date in the past.", true);
+
+  let years = today.getFullYear() - birth.getFullYear();
+  let months = today.getMonth() - birth.getMonth();
+  let days = today.getDate() - birth.getDate();
+  if (days < 0) {
+    months--;
+    days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+  }
+  if (months < 0) { years--; months += 12; }
+  resultText(`You are ${years} years, ${months} months and ${days} days old.`);
+}
+function updateWordCount() {
+  const text = $("wordText").value;
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  const characters = text.length;
+  const noSpaces = text.replace(/\s/g,"").length;
+  const sentences = text.trim() ? (text.match(/[.!?]+(?=\s|$)/g) || []).length : 0;
+  const reading = words ? Math.max(1, Math.ceil(words / 200)) : 0;
+  showResult(`Words: <strong>${words}</strong><br>Characters: <strong>${characters}</strong><br>Characters without spaces: <strong>${noSpaces}</strong><br>Sentences: <strong>${sentences}</strong><br>Estimated reading time: <strong>${reading} min</strong>`);
+}
+function calculateDateDifference() {
+  const start = $("dateStart").value;
+  const end = $("dateEnd").value;
+  if (!start || !end) return resultText("Please select both dates.", true);
+  const a = new Date(start + "T00:00:00Z");
+  const b = new Date(end + "T00:00:00Z");
+  const days = Math.round(Math.abs(b - a) / 86400000);
+  resultText(`${days.toLocaleString()} days between the selected dates. ${days === 1 ? "That is 1 day." : `That is approximately ${(days / 7).toFixed(1)} weeks.`}`);
+}
+function convertUnit() {
+  if ($("unitValue").value === "") return resultText("Enter a value.", true);
+
+  const v = Number($("unitValue").value);
+  const t = $("unitType").value;
+  if (!Number.isFinite(v)) return resultText("Enter a valid number.", true);
+
+  const fn = {
+    km:[v * .621371,"miles"],
+    mi:[v / .621371,"kilometres"],
+    kg:[v * 2.20462,"pounds"],
+    lb:[v / 2.20462,"kilograms"],
+    c:[v * 9 / 5 + 32,"°F"],
+    f:[(v - 32) * 5 / 9,"°C"]
+  };
+
+  resultText(`${fn[t][0].toLocaleString(undefined,{maximumFractionDigits:5})} ${fn[t][1]}`);
+}
+
+/* =========================================================
+   QR AND SOCIAL LINK UTILITIES
+   ========================================================= */
+
+function generateQR() {
+  const value = $("qrText").value.trim();
+  if (!value) return resultText("Enter text or a URL first.", true);
+  if (typeof QRCode === "undefined") return resultText("QR library could not load. Check your internet connection and refresh.", true);
+
+  const box = $("toolResult");
+  box.className = "result show";
+  box.innerHTML = "<div id='qrOutput' style='display:grid;place-items:center;gap:12px'></div>";
+  const target = $("qrOutput");
+  new QRCode(target, {text:value,width:220,height:220,colorDark:"#171329",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});
+  setTimeout(() => {
+    const canvas = target.querySelector("canvas");
+    const image = target.querySelector("img");
+    const data = canvas ? canvas.toDataURL("image/png") : image?.src;
+    if (data) {
+      const link = document.createElement("a");
+      link.href = data;
+      link.download = "toolsnesthub-qr.png";
+      link.textContent = "Download QR Code";
+      link.className = "action-btn";
+      target.appendChild(link);
+    }
+  }, 150);
+}
+function checkSocialLink() {
+  const raw = $("socialUrl").value.trim();
+  if (!raw) return resultText("Paste a link first.", true);
+  let url;
+  try {
+    url = new URL(/^https?:\/\//i.test(raw) ? raw : "https://" + raw);
+  } catch (error) {
+    return resultText("That does not look like a valid web address.", true);
+  }
+  if (!["http:","https:"].includes(url.protocol)) return resultText("Only HTTP and HTTPS links are supported.", true);
+
+  const host = url.hostname.toLowerCase().replace(/^www\./,"");
+  const platforms = {
+    "instagram.com":"Instagram","facebook.com":"Facebook","fb.com":"Facebook",
+    "tiktok.com":"TikTok","youtube.com":"YouTube","youtu.be":"YouTube",
+    "x.com":"X","twitter.com":"X","linkedin.com":"LinkedIn",
+    "pinterest.com":"Pinterest","snapchat.com":"Snapchat","reddit.com":"Reddit"
+  };
+  const platform = platforms[host] || "Website";
+  const clean = url.href;
+  showResult(`<strong>URL format looks valid</strong><br>Platform: ${escapeHTML(platform)}<br>Address: ${escapeHTML(clean)}<br><br><a href="${escapeHTML(clean)}" target="_blank" rel="noopener noreferrer">Open link ↗</a><br><br><small>This does not confirm that the profile or page exists.</small>`);
+}
+
+/* =========================================================
+   FILE HELPERS
+   ========================================================= */
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+function readFileAsDataURL(file) {
+  return new Promise((resolve,reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error("Could not read the file."));
+    reader.readAsDataURL(file);
+  });
+}
+function loadImage(source) {
+  return new Promise((resolve,reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error("Could not load this image."));
+    img.src = source;
+  });
+}
+function libraryCheck(name) {
+  if (name === "pdf" && (!window.jspdf || !window.jspdf.jsPDF)) throw new Error("PDF library unavailable. Check your internet connection and refresh.");
+  if (name === "pdfjs" && !window.pdfjsLib) throw new Error("PDF reader library unavailable. Check your internet connection and refresh.");
+  if (name === "pdflib" && !window.PDFLib) throw new Error("PDF merger library unavailable. Check your internet connection and refresh.");
+}
+
+/* =========================================================
+   IMAGE TO PDF / JPG TO PDF
+   ========================================================= */
+
+async function convertImagesToPDF() {
+  try {
+    libraryCheck("pdf");
+    const files = [...$("imagePdfFiles").files];
+    if (!files.length) return resultText("Choose at least one image.", true);
+
+    const {jsPDF} = window.jspdf;
+    const size = $("pdfPageSize").value;
+    const orientation = $("pdfOrientation").value;
+    let pdf = null;
+
+    for (const file of files) {
+      if (!file.type.startsWith("image/")) continue;
+      const data = await readFileAsDataURL(file);
+      const img = await loadImage(data);
+      const naturalLandscape = img.width > img.height;
+      const orient = orientation === "auto" ? (naturalLandscape ? "landscape" : "portrait") : orientation;
+      let width, height;
+      if (size === "fit") {
+        width = img.width * 0.264583;
+        height = img.height * 0.264583;
+      } else if (size === "letter") {
+        width = orient === "landscape" ? 279.4 : 215.9;
+        height = orient === "landscape" ? 215.9 : 279.4;
+      } else {
+        width = orient === "landscape" ? 297 : 210;
+        height = orient === "landscape" ? 210 : 297;
+      }
+      if (!pdf) pdf = new jsPDF({orientation:orient,unit:"mm",format:size === "fit" ? [width,height] : size});
+      else pdf.addPage(size === "fit" ? [width,height] : size,orient);
+
+      const margin = size === "fit" ? 0 : 8;
+      const availableW = width - margin * 2;
+      const availableH = height - margin * 2;
+      const scale = Math.min(availableW / img.width,availableH / img.height);
+      const drawW = img.width * scale;
+      const drawH = img.height * scale;
+      const x = (width - drawW) / 2;
+      const y = (height - drawH) / 2;
+      const format = file.type === "image/png" ? "PNG" : "JPEG";
+      pdf.addImage(data,format,x,y,drawW,drawH);
+    }
+    if (!pdf) return resultText("No supported images were selected.", true);
+    pdf.save("toolsnesthub-images.pdf");
+    resultText("Your PDF has been created and downloaded.");
+  } catch (error) {
+    resultText(error.message || "Could not create PDF.",true);
+  }
+}
+
+/* =========================================================
+   IMAGE COMPRESSOR
+   ========================================================= */
+
+async function compressImage() {
+  try {
+    const file = $("compressImageFile").files[0];
+    if (!file) return resultText("Choose an image first.",true);
+    if (!file.type.startsWith("image/")) return resultText("Please select an image file.",true);
+    const data = await readFileAsDataURL(file);
+    const img = await loadImage(data);
+    const canvas = document.createElement("canvas");
+    const maxSide = 2400;
+    const scale = Math.min(1,maxSide / Math.max(img.width,img.height));
+    canvas.width = Math.round(img.width * scale);
+    canvas.height = Math.round(img.height * scale);
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    const quality = Number($("imageQuality").value);
+    const output = await new Promise(resolve => canvas.toBlob(resolve,"image/jpeg",quality));
+    if (!output) return resultText("Image compression failed.",true);
+    downloadBlob(output,"toolsnesthub-compressed.jpg");
+    const before = (file.size / 1024).toFixed(1);
+    const after = (output.size / 1024).toFixed(1);
+    const saving = file.size ? Math.round((1 - output.size / file.size) * 100) : 0;
+    resultText(`Original: ${before} KB<br>Compressed: ${after} KB<br>Size change: ${saving >= 0 ? saving + "% smaller" : Math.abs(saving) + "% larger"}<br><br>Your compressed image has been downloaded.`);
+  } catch (error) {
+    resultText(error.message || "Could not compress image.",true);
+  }
+}
+
+/* =========================================================
+   PDF COMPRESSOR
+   ========================================================= */
+
+async function compressPDF() {
+  try {
+    libraryCheck("pdf");
+    libraryCheck("pdfjs");
+    const file = $("pdfCompressFile").files[0];
+    if (!file) return resultText("Choose a PDF file first.",true);
+    if (window.pdfjsLib.GlobalWorkerOptions) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+    const quality = Number($("pdfQuality").value);
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const pdfDoc = await pdfjsLib.getDocument({data:bytes}).promise;
+    const {jsPDF} = window.jspdf;
+    let output = null;
+
+    for (let pageNumber = 1; pageNumber <= pdfDoc.numPages; pageNumber++) {
+      const page = await pdfDoc.getPage(pageNumber);
+      const viewport = page.getViewport({scale:1.4});
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("2d");
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+      await page.render({canvasContext:context,viewport}).promise;
+      const image = canvas.toDataURL("image/jpeg",quality);
+      const width = viewport.width * 0.264583;
+      const height = viewport.height * 0.264583;
+      const orientation = width > height ? "landscape" : "portrait";
+
+      if (!output) output = new jsPDF({orientation,unit:"mm",format:[width,height],compress:true});
+      else output.addPage([width,height],orientation);
+
+      output.addImage(image,"JPEG",0,0,width,height,undefined,"FAST");
+      canvas.width = 0;
+      canvas.height = 0;
+    }
+    if (!output) return resultText("No PDF pages were found.",true);
+    output.save("toolsnesthub-compressed.pdf");
+    resultText(`Processed ${pdfDoc.numPages} page(s). Your compressed PDF has been downloaded. The output is image-based and may not always be smaller.`);
+  } catch (error) {
+    resultText(error.message || "PDF compression failed.",true);
+  }
+}
+
+/* =========================================================
+   PDF MERGER
+   ========================================================= */
+
+async function mergePDFs() {
+  try {
+    libraryCheck("pdflib");
+    const files = [...$("mergeFiles").files];
+    if (files.length < 2) return resultText("Select at least two PDF files.",true);
+    const merged = await PDFLib.PDFDocument.create();
+
+    for (const file of files) {
+      const bytes = await file.arrayBuffer();
+      const source = await PDFLib.PDFDocument.load(bytes);
+      const pages = await merged.copyPages(source,source.getPageIndices());
+      pages.forEach(page => merged.addPage(page));
+    }
+    const output = await merged.save();
+    downloadBlob(new Blob([output],{type:"application/pdf"}),"toolsnesthub-merged.pdf");
+    resultText(`Successfully merged ${files.length} PDF files.`);
+  } catch (error) {
+    resultText("Could not merge these PDFs. An encrypted or damaged file may be the cause.",true);
+  }
+}
+
+/* =========================================================
+   PDF TO WORD — TEXT EXTRACTION
+   ========================================================= */
+
+async function pdfToWord() {
+  try {
+    libraryCheck("pdfjs");
+    const file = $("pdfWordFile").files[0];
+    if (!file) return resultText("Choose a PDF file first.",true);
+    if (!window.docx) return resultText("Word document library unavailable. Check your internet connection.",true);
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    const pdf = await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+    const paragraphs = [];
+
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const page = await pdf.getPage(i);
+      const content = await page.getTextContent();
+      const line = content.items.map(item => item.str).join(" ").trim();
+      paragraphs.push(new docx.Paragraph({
+        children:[new docx.TextRun(line || " ")],
+        spacing:{after:200}
+      }));
+    }
+
+    const documentFile = new docx.Document({
+      sections:[{properties:{},children:paragraphs}]
+    });
+    const blob = await docx.Packer.toBlob(documentFile);
+    downloadBlob(blob,"toolsnesthub-converted.docx");
+    resultText(`Extracted text from ${pdf.numPages} page(s). Your DOCX file has been downloaded.`);
+  } catch (error) {
+    resultText(error.message || "Could not convert this PDF.",true);
+  }
+}
+
+/* =========================================================
+   FLASHCARD MAKER
+   ========================================================= */
+
+let flashIndex = 0;
+let flashFlipped = false;
+
+function getFlashcards() {
+  return safeStoreGet("tnh_flashcards",[]);
+}
+function addFlashcard() {
+  const question = $("flashQuestion").value.trim();
+  const answer = $("flashAnswer").value.trim();
+  if (!question || !answer) return resultText("Enter both a question and an answer.",true);
+  const cards = getFlashcards();
+  cards.push({question,answer});
+  if (!safeStoreSet("tnh_flashcards",cards)) return resultText("Could not save. Browser storage may be full or unavailable.",true);
+  $("flashQuestion").value = "";
+  $("flashAnswer").value = "";
+  flashIndex = cards.length - 1;
+  refreshFlashcards();
+  resultText("Flashcard saved successfully.");
+}
+function refreshFlashcards() {
+  const area = $("flashcardArea");
+  if (!area) return;
+  const cards = getFlashcards();
+  if (!cards.length) {
+    area.innerHTML = '<p class="muted-note">No flashcards yet. Create your first one above.</p>';
+    return;
+  }
+  if (flashIndex >= cards.length) flashIndex = 0;
+  const card = cards[flashIndex];
+  area.innerHTML = `
+    <div style="margin-top:15px">
+      <div class="flashcard" id="activeFlashcard">
+        <div>${escapeHTML(flashFlipped ? card.answer : card.question)}
+          <small>${flashFlipped ? "ANSWER — TAP TO FLIP" : "QUESTION — TAP TO REVEAL"}</small>
+        </div>
+      </div>
+      <p class="muted-note" style="text-align:center">Card ${flashIndex + 1} of ${cards.length}</p>
+      <div class="flash-actions">
+        <button class="secondary-btn" onclick="previousFlashcard()">← Previous</button>
+        <button class="secondary-btn" onclick="nextFlashcard()">Next →</button>
+        <button class="secondary-btn" onclick="deleteFlashcard()">Delete</button>
+      </div>
+    </div>`;
+  $("activeFlashcard").addEventListener("click",() => {
+    flashFlipped = !flashFlipped;
+    refreshFlashcards();
+  });
+}
+function nextFlashcard() {
+  const cards = getFlashcards();
+  if (!cards.length) return;
+  flashIndex = (flashIndex + 1) % cards.length;
+  flashFlipped = false;
+  refreshFlashcards();
+}
+function previousFlashcard() {
+  const cards = getFlashcards();
+  if (!cards.length) return;
+  flashIndex = (flashIndex - 1 + cards.length) % cards.length;
+  flashFlipped = false;
+  refreshFlashcards();
+}
+function deleteFlashcard() {
+  const cards = getFlashcards();
+  if (!cards.length) return;
+  cards.splice(flashIndex,1);
+  safeStoreSet("tnh_flashcards",cards);
+  flashIndex = Math.max(0,flashIndex - 1);
+  flashFlipped = false;
+  refreshFlashcards();
+}
+
+/* =========================================================
+   LYRICS FINDER
+   ========================================================= */
+
+function findLyrics() {
+  const title = $("songTitle").value.trim();
+  const artist = $("songArtist").value.trim();
+  if (!title && !artist) return resultText("Enter a song title or artist.",true);
+  const query = [title,artist,"lyrics"].filter(Boolean).join(" ");
+  const url = "https://www.google.com/search?q=" + encodeURIComponent(query);
+  showResult(`Search ready for: <strong>${escapeHTML(query)}</strong><br><br><a href="${url}" target="_blank" rel="noopener noreferrer">Search for lyrics ↗</a>`);
+}
+
+/* =========================================================
+   NOTES SUMMARIZER — EXTRACTIVE, NON-AI
+   ========================================================= */
+
+function summarizeNotes() {
+  const text = $("summaryInput").value.trim();
+  if (text.length < 40) return resultText("Please enter a little more text to summarise.",true);
+
+  const sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
+  const words = text.toLowerCase().match(/\b[a-z0-9']+\b/g) || [];
+  const stop = new Set(["the","and","for","that","with","this","from","are","was","were","you","your","have","has","had","but","not","can","will","into","about","their","they","them","then","than","when","what","where","which","while","who","how","all","any","its","our","out","use","used","using","also","there","these","those","been","being","because","such","each","more","most","some","many","much","very","just","over","under","after","before","between","through","does","did","get","got","his","her","she","him","he","it","a","an","of","to","in","on","at","by","as","or","if","is","be","we","i"]);
+  const frequencies = {};
+  words.forEach(word => {
+    if (!stop.has(word) && word.length > 2) frequencies[word] = (frequencies[word] || 0) + 1;
+  });
+
+  const scored = sentences.map((sentence,index) => {
+    const terms = sentence.toLowerCase().match(/\b[a-z0-9']+\b/g) || [];
+    const score = terms.reduce((sum,word) => sum + (frequencies[word] || 0),0) / Math.max(terms.length,1);
+    return {sentence:sentence.trim(),index,score};
+  });
+  const count = Number($("summaryLength").value);
+  const chosen = scored.slice().sort((a,b) => b.score - a.score).slice(0,count).sort((a,b) => a.index - b.index);
+  const summary = chosen.map(item => item.sentence).join(" ");
+  showResult(`<strong>Your summary</strong><br><br>${escapeHTML(summary)}<br><br><button class="secondary-btn" onclick="copySummary()">Copy Summary</button>`);
+  window.lastSummary = summary;
+}
+function copySummary() {
+  if (!window.lastSummary) return;
+  navigator.clipboard?.writeText(window.lastSummary).then(
+    () => resultText("Summary copied."),
+    () => resultText("Copy was blocked by your browser. You can select the summary text manually.",true)
+  );
+}
+
+/* =========================================================
+   HABIT TRACKER
+   ========================================================= */
+
+function getHabits() {
+  return safeStoreGet("tnh_habits",[]);
+}
+function addHabit() {
+  const name = $("habitName").value.trim();
+  if (!name) return resultText("Enter a habit name first.",true);
+  const habits = getHabits();
+  habits.push({id:Date.now().toString(36) + Math.random().toString(36).slice(2,7),name,done:[]});
+  if (!safeStoreSet("tnh_habits",habits)) return resultText("Could not save your habit. Browser storage may be unavailable.",true);
+  $("habitName").value = "";
+  renderHabits();
+  resultText("Habit added.");
+}
+function localDateKey(date = new Date()) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2,"0");
+  const d = String(date.getDate()).padStart(2,"0");
+  return `${y}-${m}-${d}`;
+}
+function renderHabits() {
+  const list = $("habitList");
+  if (!list) return;
+  const habits = getHabits();
+  if (!habits.length) {
+    list.innerHTML = '<p class="muted-note">No habits added yet.</p>';
+    return;
+  }
+  const today = localDateKey();
+  list.innerHTML = habits.map(habit => {
+    const completed = habit.done.includes(today);
+    const streak = calculateStreak(habit.done);
+    return `
+      <div class="habit-row" style="margin-top:10px">
+        <div style="min-width:0">
+          <strong>${escapeHTML(habit.name)}</strong>
+          <div class="muted-note">${streak} day streak</div>
+        </div>
+        <div style="display:flex;gap:7px;align-items:center">
+          <button onclick="toggleHabit('${habit.id}')">${completed ? "✓ Done" : "Mark done"}</button>
+          <button onclick="deleteHabit('${habit.id}')" aria-label="Delete habit">×</button>
+        </div>
+      </div>`;
+  }).join("");
+}
+function calculateStreak(done) {
+  const dates = new Set(done);
+  let cursor = new Date();
+  if (!dates.has(localDateKey(cursor))) cursor.setDate(cursor.getDate() - 1);
+  let streak = 0;
+  while (dates.has(localDateKey(cursor))) {
+    streak++;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return streak;
+}
+function toggleHabit(id) {
+  const habits = getHabits();
+  const habit = habits.find(item => item.id === id);
+  if (!habit) return;
+  const today = localDateKey();
+  habit.done = habit.done.includes(today) ? habit.done.filter(date => date !== today) : [...habit.done,today];
+  safeStoreSet("tnh_habits",habits);
+  renderHabits();
+}
+function deleteHabit(id) {
+  const habits = getHabits().filter(item => item.id !== id);
+  safeStoreSet("tnh_habits",habits);
+  renderHabits();
+}
+
+/* =========================================================
+   POMODORO TIMER
+   ========================================================= */
+
+function getTimerLength() {
+  const focus = Math.min(180,Math.max(1,Number($("focusMinutes")?.value) || 25));
+  const rest = Math.min(60,Math.max(1,Number($("breakMinutes")?.value) || 5));
+  return (timerMode === "Focus" ? focus : rest) * 60;
+}
+function updateTimerDisplay() {
+  const display = $("timerDisplay");
+  if (!display) return;
+  const minutes = Math.floor(timerRemaining / 60);
+  const seconds = timerRemaining % 60;
+  display.textContent = `${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}`;
+  $("timerModeLabel").textContent = timerMode === "Focus" ? "Focus session" : "Break session";
+  const total = getTimerLength();
+  const progress = total ? ((total - timerRemaining) / total) * 100 : 0;
+  $("timerProgress").style.width = `${Math.min(100,Math.max(0,progress))}%`;
+  const start = $("timerStart");
+  if (start) start.textContent = timerRunning ? "Pause" : "Start";
+}
+function toggleTimer() {
+  if (timerRunning) {
+    stopTimer();
+    updateTimerDisplay();
+    return;
+  }
+  if (timerRemaining <= 0) timerRemaining = getTimerLength();
+  timerRunning = true;
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timerRemaining--;
+    if (timerRemaining <= 0) {
+      timerRemaining = 0;
+      stopTimer();
+      if (timerMode === "Focus") {
+        const count = safeStoreGet("tnh_focus_sessions",0);
+        safeStoreSet("tnh_focus_sessions",count + 1);
+      }
+      updateTimerDisplay();
+      resultText(timerMode === "Focus" ? "Focus session complete! Take a break." : "Break complete! Ready to focus again.");
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification("ToolsNestHub",{body:timerMode === "Focus" ? "Focus session complete!" : "Break complete!"});
+      }
+      return;
+    }
+    updateTimerDisplay();
+  },1000);
+}
+function stopTimer() {
+  timerRunning = false;
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = null;
+}
+function resetTimer() {
+  stopTimer();
+  timerRemaining = getTimerLength();
+  updateTimerDisplay();
+}
+function switchTimerMode() {
+  stopTimer();
+  timerMode = timerMode === "Focus" ? "Break" : "Focus";
+  timerRemaining = getTimerLength();
+  updateTimerDisplay();
+}
+
+/* =========================================================
+   STARTUP AND ERROR GUARD
+   ========================================================= */
+
 renderTools();
-</script>
-<script>
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(console.error));
+
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load",() => {
+    navigator.serviceWorker.register("./service-worker.js").catch(error => {
+      console.warn("Service worker registration failed:",error);
+    });
+  });
+}
 </script>
 </body>
 </html>
