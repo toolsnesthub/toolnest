@@ -1,0 +1,26 @@
+{
+  "id": "/toolnest/",
+  "name": "ToolsNestHub",
+  "short_name": "ToolsNestHub",
+  "description": "Free online calculators, PDF tools, image tools, QR codes and study utilities.",
+  "start_url": "/toolnest/",
+  "scope": "/toolnest/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c111f",
+  "theme_color": "#10131b",
+  "icons": [
+    {
+      "src": "/toolnest/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/toolnest/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
